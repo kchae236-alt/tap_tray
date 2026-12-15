@@ -131,7 +131,6 @@ section{scroll-margin-top:64px}
   padding:0 7%;transition:border-color var(--dur) var(--ease)}
 .touch{position:relative;width:44%;aspect-ratio:1;border-radius:var(--r-touch);border:1.5px solid var(--fg);background:color-mix(in srgb,var(--c-yellow) calc(25% + var(--lamp)*60%),transparent);
   cursor:pointer;padding:0;transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease);-webkit-tap-highlight-color:transparent}
-.touch{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .touch span{position:absolute;inset:0;display:grid;place-items:center;font:600 var(--t-ui)/1.3 var(--font);color:var(--fg);text-align:center}
 .touch::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:2px solid var(--c-glow);opacity:0;transform:scale(1)}
 .touch.ping::after{animation:ping var(--dur-off) var(--ease)}
@@ -277,7 +276,7 @@ footer{padding:var(--s5) 0 var(--s6)}
         <p>버튼 없이 트레이의 터치 자리로만 조작합니다.</p>
         <dl class="map">
           <dt>실물</dt><dd>한 색 몸체에 부품은 모두 바닥 안에 넣고, USB 선 하나만 나옵니다.</dd>
-          <dt>동작</dt><dd>톡으로 켜고 밝기를 바꾸며, 길게 눌러 천천히 줄이고, 톡톡으로 끕니다.</dd>
+          <dt>동작</dt><dd>톡으로 켜고 밝기를 바꾸며, 톡톡으로 켜고 끕니다.</dd>
           <dt>화면</dt><dd>색 7개와 글꼴 하나만 쓰고, 조작 판은 실물 트레이를 본떴습니다.</dd>
         </dl>
       </div>
@@ -318,7 +317,7 @@ footer{padding:var(--s5) 0 var(--s6)}
     <div class="try">
       <div>
         <div class="tray">
-          <button class="touch" id="touch" aria-label="트레이 터치 자리. 한 번 누르면 켜기와 밝기 변경, 길게 누르면 천천히 어두워짐, 빠르게 두 번 누르면 끄기"><span>톡</span></button>
+          <button class="touch" id="touch" aria-label="트레이 터치 자리. 한 번 누르면 켜기와 밝기 변경, 빠르게 두 번 누르면 켜기와 끄기"><span>톡</span></button>
         </div>
         <div class="levels" aria-hidden="true"><i data-l="100"></i><i data-l="70"></i><i data-l="40"></i><i data-l="15"></i></div>
         <p class="readout num" id="readout">꺼짐</p>
@@ -328,8 +327,7 @@ footer{padding:var(--s5) 0 var(--s6)}
         <ol class="steps">
           <li><b>톡</b><span>100%로 켜집니다</span></li>
           <li><b>다시 톡</b><span class="num">무드에 따라 톡 한 번으로 밝기를 조절합니다 (70, 40, 15%)</span></li>
-          <li><b>길게 누름</b><span>누르고 있는 동안 빛이 천천히 줄어듭니다</span></li>
-          <li><b>톡톡</b><span>완전히 꺼집니다</span></li>
+          <li><b>톡톡</b><span>켜져 있으면 완전히 꺼지고, 꺼져 있으면 켜집니다</span></li>
         </ol>
         <p class="small" style="margin-top:var(--s4)" id="tryNote">트레이를 누르면 화면이 램프처럼 반응합니다. '램프 연결'을 누르면 실물 램프도 함께 움직입니다.</p>
       </div>
@@ -465,8 +463,6 @@ footer{padding:var(--s5) 0 var(--s6)}
   const LEVELS = [100, 70, 40, 15];
   const DUR = { on: 400, step: 300, off: 800 };     // 아두이노 FADE_*_MS 와 같은 값
   const DOUBLE_TAP_MS = 350;
-  // 길게 누르기: 아두이노 HOLD_MS, HOLD_RATE, HOLD_MIN 과 같은 값
-  const HOLD_MS = 600, HOLD_RATE = 30, HOLD_MIN = 5;
 
   const stateText = document.getElementById('stateText');
   const readout = document.getElementById('readout');
@@ -487,7 +483,7 @@ footer{padding:var(--s5) 0 var(--s6)}
   }
 
   function render(kind) {
-    root.style.setProperty('--dur', (kind === 'hold' ? 120 : (DUR[kind] || DUR.step)) + 'ms');
+    root.style.setProperty('--dur', (DUR[kind] || DUR.step) + 'ms');
     if (!isOn) level = 0;
     root.dataset.lamp = isOn ? 'on' : 'off';
     // 100%는 밝은 화면, 밝기를 낮출수록 단계적으로 어두워짐 (15%에서 밤 화면), 꺼지면 다시 밝은 화면
@@ -506,34 +502,13 @@ footer{padding:var(--s5) 0 var(--s6)}
 
   // 화면만으로 동작 (램프 연결 전, 휴대폰)
   function localTap() { if (!isOn) { isOn = true; level = LEVELS[0]; render('on'); } else { level = nextLevel(level); render('step'); } }
-  function localDouble() { if (isOn) { isOn = false; render('off'); } }
+  function localDouble() { if (isOn) { isOn = false; render('off'); } else { isOn = true; level = LEVELS[0]; render('on'); } }
 
   function ping() { touch.classList.remove('ping'); void touch.offsetWidth; touch.classList.add('ping'); }
 
   // 한 번과 두 번 구분: 아두이노와 같은 0.35초
   let tapTimer = null;
-  // 길게 누르기: 누르고 있는 동안 빛이 천천히 줄어듦
-  let holdTimer = null, holding = false, holdLoop = null, skipClick = false;
-  function startHold() {
-    holding = true; skipClick = true;
-    if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; }
-    ping();
-    if (send('h')) return;                 // 실물 램프가 줄이고 상태를 보내 줌
-    if (!isOn) { localTap(); return; }
-    let last = performance.now();
-    holdLoop = setInterval(() => {
-      const now = performance.now();
-      level = Math.max(HOLD_MIN, level - HOLD_RATE * (now - last) / 1000); last = now;
-      render('hold');
-      if (level <= HOLD_MIN) clearInterval(holdLoop);
-    }, 50);
-  }
-  function endHold() { holding = false; clearInterval(holdLoop); send('u'); }
-  touch.addEventListener('pointerdown', e => { if (e.button > 0) return; clearTimeout(holdTimer); holdTimer = setTimeout(startHold, HOLD_MS); });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => touch.addEventListener(t, () => { clearTimeout(holdTimer); if (holding) endHold(); }));
-  touch.addEventListener('contextmenu', e => e.preventDefault());
   touch.addEventListener('click', () => {
-    if (skipClick) { skipClick = false; return; }
     ping();
     if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; send('d') || localDouble(); return; }
     tapTimer = setTimeout(() => { tapTimer = null; send('t') || localTap(); }, DOUBLE_TAP_MS);
@@ -552,7 +527,7 @@ footer{padding:var(--s5) 0 var(--s6)}
       const [, on, lv] = line.split(',');
       const wasOn = isOn, nowOn = on === '1';
       const lvNum = parseInt(lv, 10) || 0;
-      const kind = !wasOn && nowOn ? 'on' : wasOn && !nowOn ? 'off' : LEVELS.includes(lvNum) ? 'step' : 'hold';
+      const kind = !wasOn && nowOn ? 'on' : wasOn && !nowOn ? 'off' : 'step';
       isOn = nowOn;
       level = nowOn ? lvNum : 0;
       render(kind);
