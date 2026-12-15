@@ -111,8 +111,9 @@ section{scroll-margin-top:64px}
 .soft{color:var(--fg2);transition:color var(--dur) var(--ease)}
 .hero-text p{margin-top:var(--s4)}
 .hero-act{margin-top:var(--s5)}
-.kw-line{margin-top:var(--s5);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-weight:600}
-.kw-line a{text-decoration:none;color:inherit}
+.kw-line{margin-top:var(--s5);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);font-weight:600}
+.kw-line a{text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:var(--s3)}
+.kw-line a+a::before,.kw-sep{content:"";flex:none;width:20px;height:10px;border:1.5px solid var(--c-yellow);border-radius:6px;background:radial-gradient(circle at 70% 50%,var(--c-yellow) 2.2px,transparent 2.7px)}
 .shot{position:relative;aspect-ratio:4/3;overflow:hidden}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity var(--dur) var(--ease)}
 .shot .off{object-fit:contain;object-position:right center}
@@ -400,6 +401,7 @@ footer{padding:var(--s5) 0 var(--s6)}
         <h3>Components</h3>
         <div class="comp"><span style="display:flex;align-items:center;gap:var(--s2);font-weight:600"><svg class="logo" viewBox="0 0 26 24" aria-hidden="true"><rect x="4" y="2" width="20" height="5" rx="1.5"/><rect class="win" x="16" y="3.2" width="5" height="2.6" rx=".6"/><rect x="6.2" y="7" width="1.8" height="6"/><rect x="4.5" y="12" width="5.4" height="7.5" rx=".8"/><rect x="2" y="19" width="22" height="3.2" rx="1.6"/></svg>TAP TRAY</span><span>로고. 램프 정면 모양, U자 창만 노랑</span></div>
         <div class="comp"><span class="mini-touch" aria-hidden="true"></span><span>트레이 터치 버튼. 한 번, 두 번 누름 구분</span></div>
+        <div class="comp"><span class="kw-sep" aria-hidden="true"></span><span>키워드 구분 아이콘. 트레이와 터치 자리를 줄인 모양</span></div>
         <div class="comp">
           <svg class="notch" viewBox="0 0 38 26" aria-hidden="true"><rect class="house" x="4" y="9" width="30" height="13" rx="3"/><rect class="light" x="4" y="9" width="30" height="13" rx="3"/><path class="cover" d="M2 24 V4 H12 V14 Q12 17 15 17 H23 Q26 17 26 14 V4 H36 V24"/></svg>
           <span>상태 창. 밝기만큼 노랗게 채워지는 U자 창과 글자 한 줄</span></div>

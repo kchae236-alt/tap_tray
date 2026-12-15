@@ -61,6 +61,8 @@ figcaption{font-size:var(--t-small);line-height:1.5;color:var(--c-muted);margin-
 .top h1{margin-top:var(--s4)}
 .top .lead{margin-top:var(--s4)}
 .kw-line{margin-top:var(--s4);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-weight:600;font-size:var(--t-h3)}
+.kw-line span{display:inline-flex;align-items:center;gap:var(--s4)}
+.kw-line span+span::before{content:"";flex:none;width:calc(22*var(--k));height:calc(10*var(--k));border:calc(1.5*var(--k)) solid var(--c-yellow);border-radius:calc(6*var(--k));background:radial-gradient(circle at 70% 50%,var(--c-yellow) calc(2.2*var(--k)),transparent calc(2.7*var(--k)))}
 .hero img{aspect-ratio:3/2;object-fit:contain;background:none}
 
 /* 키워드: 1번이 가장 큼 */
