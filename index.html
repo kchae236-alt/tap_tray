@@ -353,7 +353,7 @@ footer{padding:var(--s5) 0 var(--s6)}
         <div class="tok"><span class="sw" style="background:#E4D9C8"></span><span>구분선</span><code>--c-line #E4D9C8</code></div>
         <div class="tok"><span class="sw" style="background:#E3A41C"></span><span>노랑, 반투명 하우징</span><code>--c-yellow #E3A41C</code></div>
         <div class="tok"><span class="sw" style="background:#FFB238"></span><span>빛, 켜진 상태에만</span><code>--c-glow #FFB238</code></div>
-        <div class="tok"><span class="sw" style="background:#1C150E"></span><span>밤, 밝기를 낮췄을 때의 바탕</span><code>--c-night #1C150E</code></div>
+        <div class="tok"><span class="sw" style="background:#1C150E"></span><span>밤, 켜진 상태의 바탕</span><code>--c-night #1C150E</code></div>
         <p class="small" style="margin:var(--s4) 0 var(--s2)">이미지 바탕과 밤 화면 색은 위 색을 섞어서 사용</p>
         <div class="tok"><span class="sw" style="background:var(--c-panel)"></span><span>이미지 바탕, 구분선 55%와 종이색</span><code>--c-panel</code></div>
         <div class="tok"><span class="sw" style="background:var(--c-night-fg)"></span><span>밤 글자, 종이색 88%와 빛</span><code>--c-night-fg</code></div>
@@ -477,8 +477,7 @@ footer{padding:var(--s5) 0 var(--s6)}
     root.style.setProperty('--dur', (DUR[kind] || DUR.step) + 'ms');
     const level = isOn ? LEVELS[idx] : 0;
     root.dataset.lamp = isOn ? 'on' : 'off';
-    // 처음 켤 때(100%)는 낮 화면 유지, 다시 톡으로 밝기를 낮추면 밤 화면
-    root.dataset.night = isOn && idx > 0 ? 'on' : 'off';
+    root.dataset.night = isOn ? 'on' : 'off';
     root.style.setProperty('--lamp', (level / 100).toFixed(2));
     stateText.textContent = isOn ? `켜짐 ${level}%` : '꺼짐';
     readout.textContent = isOn ? `${level}%` : '꺼짐';
