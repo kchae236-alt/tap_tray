@@ -1,0 +1,17 @@
+# 배포하지 않는 것
+.DS_Store
+.claude/
+CLAUDE.md
+moodboard/
+reference images/
+렌더사진 */
+렌더사진*/
+사진_png*/
+사진_png*.zip
+Pretendard-*/
+_shot.html
+
+# 지금 페이지에서 쓰지 않는 옛 렌더
+img/d4_under.jpg
+img/m4_top_day.jpg
+img/m3_side_night.jpg
