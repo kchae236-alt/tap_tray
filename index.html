@@ -207,7 +207,8 @@ footer{padding:var(--s5) 0 var(--s6)}
   .state .label{display:none}
   .nav{display:none}
   .bar{height:56px}
-  .msg{top:72px;padding:var(--s2) var(--s4)}
+  .msg{top:72px;width:max-content;padding:var(--s2) var(--s4);flex-direction:column;align-items:center;gap:0;text-align:center}
+  .msg b{font-size:var(--t-body);white-space:normal;word-break:keep-all}
 }
 @media (max-width:480px){
   .use{grid-template-columns:minmax(0,1fr)}
@@ -236,7 +237,7 @@ footer{padding:var(--s5) 0 var(--s6)}
   </div>
 </header>
 
-<div class="msg" id="msg" role="status" aria-live="polite"><span>Message for you</span><b>오늘도 수고했어요</b></div>
+<div class="msg" id="msg" role="status" aria-live="polite"><span>Message for you</span><b>안녕하세요! 오늘 하루도 수고하세요.</b></div>
 
 <main id="top">
 <!-- 첫 화면: 컨셉 -->
@@ -279,7 +280,7 @@ footer{padding:var(--s5) 0 var(--s6)}
       <div class="feat-txt">
         <p class="kw-index">Keyword 2, Experience</p>
         <h3>Welcoming</h3>
-        <p>켜질 때 노란 빛과 '오늘도 수고했어요' 메시지가 나옵니다.</p>
+        <p>켜질 때 노란 빛과 '안녕하세요! 오늘 하루도 수고하세요.' 메시지가 나옵니다.</p>
         <dl class="map">
           <dt>실물</dt><dd>흰 덮개의 U자 홈 사이로 노랑 하우징이 보입니다.</dd>
           <dt>화면</dt><dd>램프가 켜지면 페이지가 밤 색으로 바뀌고 메시지가 뜹니다.</dd>
@@ -403,7 +404,7 @@ footer{padding:var(--s5) 0 var(--s6)}
           <svg class="notch" viewBox="0 0 38 26" aria-hidden="true"><rect class="house" x="4" y="9" width="30" height="13" rx="3"/><rect class="light" x="4" y="9" width="30" height="13" rx="3"/><path class="cover" d="M2 24 V4 H12 V14 Q12 17 15 17 H23 Q26 17 26 14 V4 H36 V24"/></svg>
           <span>상태 창. 밝기만큼 노랗게 채워지는 U자 창과 글자 한 줄</span></div>
         <div class="comp"><span class="btn" style="pointer-events:none">램프 연결</span><span class="btn" style="pointer-events:none;background:var(--c-yellow);border-color:var(--c-yellow);color:var(--c-ink)">연결됨</span><span>버튼. 트레이 반원 모서리, 연결되면 노랑</span></div>
-        <div class="comp"><span class="btn" style="pointer-events:none;background:var(--c-yellow);border-color:var(--c-yellow);color:var(--c-ink)">오늘도 수고했어요</span><span>메시지. 램프가 켜질 때 3초 동안 표시</span></div>
+        <div class="comp"><span class="btn" style="pointer-events:none;background:var(--c-yellow);border-color:var(--c-yellow);color:var(--c-ink)">안녕하세요! 오늘 하루도 수고하세요.</span><span>메시지. 램프가 켜질 때 3초 동안 표시</span></div>
         <div class="comp"><span style="display:flex;gap:var(--s2);width:160px"><i style="flex:1;height:8px;background:var(--c-yellow)"></i><i style="flex:1;height:8px;background:var(--c-yellow)"></i><i style="flex:1;height:8px;background:var(--rule)"></i><i style="flex:1;height:8px;background:var(--rule)"></i></span><span>밝기 막대. 램프 밝기 4단계와 같은 4칸</span></div>
       </div>
     </div>
