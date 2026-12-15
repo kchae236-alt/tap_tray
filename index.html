@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-lamp="off">
+<html lang="ko" data-lamp="off" data-night="off">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -47,7 +47,7 @@
   /* 상태에 따라 바뀌는 역할 색 */
   --bg:var(--c-paper);--fg:var(--c-ink);--fg2:var(--c-muted);--rule:var(--c-line);
 }
-html[data-lamp="on"]{--bg:var(--c-night);--fg:var(--c-night-fg);--fg2:var(--c-night-muted);--rule:var(--c-night-line)}
+html[data-night="on"]{--bg:var(--c-night);--fg:var(--c-night-fg);--fg2:var(--c-night-muted);--rule:var(--c-night-line)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--t-body)/1.7 var(--font);word-break:keep-all;overflow-wrap:break-word;
@@ -118,8 +118,6 @@ section{scroll-margin-top:64px}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity var(--dur) var(--ease)}
 .shot .off{object-fit:contain;object-position:right center}
 .hero .shot{aspect-ratio:5/4;margin-right:calc(-1*var(--s4))}
-.shot .on{opacity:var(--lamp-shot,0)}
-html[data-lamp="on"] .shot{--lamp-shot:1}
 
 /* ---------- 직접 눌러 보기: 트레이 모양 판 위의 터치 동그라미 ---------- */
 .try{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s6);align-items:center}
@@ -252,7 +250,6 @@ footer{padding:var(--s5) 0 var(--s6)}
     </div>
     <div class="shot">
       <img class="off" src="img/m0_main.png" alt="정면에서 본 탭트레이 램프. 흰 바닥 트레이와 펜꽂이 통, 노란 하우징이 비치는 헤드" width="875" height="879">
-      <img class="on" src="img/m1_night.jpg" alt="밤, 켜진 탭트레이 램프. 헤드 아래로 노란 빛이 트레이를 비추는 모습" width="1600" height="1200">
     </div>
   </div>
 </section>
@@ -356,7 +353,7 @@ footer{padding:var(--s5) 0 var(--s6)}
         <div class="tok"><span class="sw" style="background:#E4D9C8"></span><span>구분선</span><code>--c-line #E4D9C8</code></div>
         <div class="tok"><span class="sw" style="background:#E3A41C"></span><span>노랑, 반투명 하우징</span><code>--c-yellow #E3A41C</code></div>
         <div class="tok"><span class="sw" style="background:#FFB238"></span><span>빛, 켜진 상태에만</span><code>--c-glow #FFB238</code></div>
-        <div class="tok"><span class="sw" style="background:#1C150E"></span><span>밤, 켜진 상태의 바탕</span><code>--c-night #1C150E</code></div>
+        <div class="tok"><span class="sw" style="background:#1C150E"></span><span>밤, 밝기를 낮췄을 때의 바탕</span><code>--c-night #1C150E</code></div>
         <p class="small" style="margin:var(--s4) 0 var(--s2)">이미지 바탕과 밤 화면 색은 위 색을 섞어서 사용</p>
         <div class="tok"><span class="sw" style="background:var(--c-panel)"></span><span>이미지 바탕, 구분선 55%와 종이색</span><code>--c-panel</code></div>
         <div class="tok"><span class="sw" style="background:var(--c-night-fg)"></span><span>밤 글자, 종이색 88%와 빛</span><code>--c-night-fg</code></div>
@@ -480,6 +477,8 @@ footer{padding:var(--s5) 0 var(--s6)}
     root.style.setProperty('--dur', (DUR[kind] || DUR.step) + 'ms');
     const level = isOn ? LEVELS[idx] : 0;
     root.dataset.lamp = isOn ? 'on' : 'off';
+    // 처음 켤 때(100%)는 낮 화면 유지, 다시 톡으로 밝기를 낮추면 밤 화면
+    root.dataset.night = isOn && idx > 0 ? 'on' : 'off';
     root.style.setProperty('--lamp', (level / 100).toFixed(2));
     stateText.textContent = isOn ? `켜짐 ${level}%` : '꺼짐';
     readout.textContent = isOn ? `${level}%` : '꺼짐';
