@@ -42,7 +42,10 @@ img{display:block;width:100%;height:auto;background:var(--c-panel)}
 @media print{body{background:none}}
 
 .pad{padding:0 30mm}
-.row{border-top:1px solid var(--c-line);padding-top:var(--s3);margin-top:var(--s3)}
+.row{padding-top:var(--s3);padding-bottom:var(--s3)}
+.row.tint{background:var(--c-panel)}
+.row.tint img{background:var(--c-paper)}
+.top{padding-bottom:var(--s3)}
 h1{font-size:var(--t-display);line-height:1.15;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:var(--t-h2);line-height:1.3;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
 h3{font-size:var(--t-h3);line-height:1.4;font-weight:600}
@@ -142,7 +145,7 @@ figcaption{font-size:var(--t-small);line-height:1.5;color:var(--c-muted);margin-
   </div>
 
   <!-- 키워드 -->
-  <div class="pad row">
+  <div class="pad row tint">
     <h2>Keyword</h2>
     <div class="kws">
       <div class="kw main">
@@ -175,7 +178,7 @@ figcaption{font-size:var(--t-small);line-height:1.5;color:var(--c-muted);margin-
   </div>
 
   <!-- 사용 시나리오 -->
-  <div class="pad row use-row">
+  <div class="pad row tint use-row">
     <div>
       <h2>Interaction</h2>
       <ol class="steps">
@@ -213,7 +216,7 @@ figcaption{font-size:var(--t-small);line-height:1.5;color:var(--c-muted);margin-
   </div>
 
   <!-- 키워드에서 나온 실물 요소 -->
-  <div class="pad row">
+  <div class="pad row tint">
     <h2>Design Elements</h2>
     <p class="story"><b>Open Housing</b> 노란 하우징을 숨기지 않고 U자 홈 사이로 드러내, 꺼져 있을 때도 램프가 사람을 반기게 했습니다. 빛이 나오는 곳을 형태로 보여 주고, 색은 그 부품 하나에만 줬습니다.</p>
     <div class="elems">
