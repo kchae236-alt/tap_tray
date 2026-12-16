@@ -118,7 +118,7 @@ section{scroll-margin-top:64px}
 .soft{color:var(--fg2);transition:color var(--dur) var(--ease)}
 .hero-name{font-size:var(--t-hero);font-weight:700;line-height:1;white-space:nowrap;letter-spacing:0;margin-bottom:var(--s3)}
 .hero-name .pt{color:var(--c-point)}
-.hero-sub{font-size:var(--t-h2);font-weight:500;line-height:1.4}
+.hero-sub{font-size:var(--t-h3);font-weight:400;line-height:1.5}
 .hero-act{margin-top:var(--s5)}
 .kw-line{margin-top:var(--s5);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);font-weight:600}
 .kw-line a{text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:var(--s3)}
@@ -197,6 +197,19 @@ th{font-weight:500;color:var(--fg2);width:7.5em;padding-right:var(--s3);transiti
 #qrbox svg path{fill:var(--c-ink)}
 footer{padding:var(--s5) 0 var(--s6)}
 
+
+/* ---------- 무드보드: 커서를 올리면 사진이 커짐 ---------- */
+.mood{columns:4 220px;column-gap:var(--s3);margin-top:var(--s5)}
+.mb{margin:0 0 var(--s3);break-inside:avoid;position:relative}
+.mb img{display:block;width:100%;height:auto;border-radius:var(--r-img,0);transition:transform .45s var(--ease),box-shadow .45s var(--ease);cursor:zoom-in}
+.mb:hover{z-index:3}
+.mb:hover img{transform:scale(var(--zoom));box-shadow:0 18px 40px color-mix(in srgb,var(--c-ink) 28%,transparent)}
+:root{--zoom:1.45}
+
+/* ---------- 스크롤하면 천천히 나타남 ---------- */
+html.rv .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+html.rv .reveal.in{opacity:1;transform:none}
+
 /* 태블릿 */
 @media (max-width:1100px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* 휴대폰 */
@@ -220,12 +233,13 @@ footer{padding:var(--s5) 0 var(--s6)}
   .msg-t{flex-direction:column;gap:0}
   .msg b{font-size:var(--t-body);white-space:normal;word-break:keep-all}
 }
+@media (max-width:820px){.mood{columns:2}:root{--zoom:1.15}}
 @media (max-width:480px){
   .use{grid-template-columns:minmax(0,1fr)}
   .gallery{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .steps li{grid-template-columns:minmax(0,1fr);gap:var(--s1)}
 }
-@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation:none!important}html.rv .reveal{opacity:1;transform:none}.mb:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -323,6 +337,26 @@ footer{padding:var(--s5) 0 var(--s6)}
   </div>
 </section>
 
+<!-- 무드보드 -->
+<section id="mood">
+  <div class="wrap">
+    <h2>Mood</h2>
+    <div class="mood">
+      <figure class="mb"><img src="img/mood/mb01.jpg" alt="어두운 방에서 원판 갓 아래 따뜻한 빛을 내는 가는 기둥 램프" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb02.jpg" alt="책상 모서리에 끼운 주황색 조명과 펜을 올려 둔 트레이" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb03.jpg" alt="세로 홈이 있는 휴대폰 거치대 겸 연필꽂이" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb04.jpg" alt="나무 수납장 위의 은색 원통 헤드 램프" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb05.jpg" alt="흰 원통과 얇은 트레이가 붙은 하얀 소품" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb06.jpg" alt="둥근 받침에서 위로 꺾인 하얀 스탠드" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb07.jpg" alt="펼친 책 옆에서 빛을 내는 흰 버섯 모양 램프" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb08.jpg" alt="위가 넓은 판으로 꺾이고 아래에 수납 칸이 있는 하얀 램프" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb09.jpg" alt="어두운 배경 속 얇은 알루미늄 램프 헤드의 빛" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb10.jpg" alt="검은 철 프레임에 주황 통과 접시를 올린 책상 정리함" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb11.jpg" alt="세로 홈이 있는 베이지 정리함에 꽂힌 노트와 연필" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
 <!-- 인터랙션 -->
 <section id="try">
   <div class="wrap">
@@ -383,7 +417,7 @@ footer{padding:var(--s5) 0 var(--s6)}
       <div>
         <h3>Typography, Pretendard</h3>
         <div class="type-row"><div style="font-size:var(--t-hero);font-weight:700;line-height:1">TAP TRAY</div><code>--t-hero 첫 화면 제품 이름 44~76 / 700 / 행간 1</code></div>
-        <div class="type-row"><div style="font-size:var(--t-h2);font-weight:500;line-height:1.4">손끝으로 톡 켜는 수납형 데스크 램프</div><code>--t-h2 첫 화면 설명 19~26 / 500 / 행간 1.4</code></div>
+        <div class="type-row"><div style="font-size:var(--t-h3);line-height:1.5">손끝으로 톡 켜는 수납형 데스크 램프</div><code>--t-h3 첫 화면 설명 17 / 400 / 행간 1.5</code></div>
         <div class="type-row"><div style="font-size:var(--t-display);font-weight:600;line-height:1.18">Minimal</div><code>--t-display 제목 28~48 / 600 / 행간 1.18</code></div>
         <div class="type-row"><div style="font-size:var(--t-h2);font-weight:600;line-height:1.3">Welcoming</div><code>--t-h2 소제목 19~26 / 600 / 행간 1.3</code></div>
         <div class="type-row"><div style="font-size:var(--t-h3);font-weight:600;line-height:1.45">Versatile</div><code>--t-h3 항목 17 / 600 / 행간 1.45</code></div>
@@ -414,6 +448,8 @@ footer{padding:var(--s5) 0 var(--s6)}
           <tr><th>단계 변경</th><td class="num"><code>--dur-step</code> 300ms</td></tr>
           <tr><th>꺼짐</th><td class="num"><code>--dur-off</code> 800ms</td></tr>
           <tr><th>곡선</th><td>ease-in-out, 아두이노 페이드와 같은 식</td></tr>
+          <tr><th>나타나기</th><td>스크롤해서 화면에 들어오면 0.9초 동안 28px 위로 올라오며 나타남</td></tr>
+          <tr><th>확대</th><td>무드보드 사진에 커서를 올리면 1.45배 (휴대폰 1.15배)</td></tr>
         </table>
       </div>
       <div style="grid-column:1/-1">
@@ -610,6 +646,23 @@ footer{padding:var(--s5) 0 var(--s6)}
   } else {
     urlEl.textContent = '배포 주소를 넣으면 여기에 QR이 나타납니다.';
   }
+
+  // ---- 스크롤하면 천천히 나타남
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const items = document.querySelectorAll('main section:not(.hero) .wrap > *, main section:not(.hero) .feat, main section:not(.hero) .use > figure, .mb, .ds > div');
+    items.forEach(el => el.classList.add('reveal'));
+    root.classList.add('rv');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(el => io.observe(el));
+  }
+
+  // ---- 무드보드: 가장자리 사진은 안쪽으로 커지게 (화면 밖으로 나가지 않음)
+  document.querySelectorAll('.mb').forEach(f => f.addEventListener('mouseenter', () => {
+    const r = f.getBoundingClientRect(), w = f.closest('.mood').getBoundingClientRect();
+    const x = r.left - w.left < 40 ? 'left' : w.right - r.right < 40 ? 'right' : 'center';
+    const y = r.top < 120 ? 'top' : innerHeight - r.bottom < 60 ? 'bottom' : 'center';
+    f.querySelector('img').style.transformOrigin = `${x} ${y}`;
+  }));
 
   render('off');
 })();
