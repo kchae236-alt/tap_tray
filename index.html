@@ -20,6 +20,7 @@
   --c-night:#1C150E;   /* 램프만 켜진 방 */
   /* 이미지 바탕: 구분선과 종이색을 섞음 */
   --c-panel:color-mix(in srgb,var(--c-line) 55%,var(--c-paper));
+  --c-point:color-mix(in srgb,var(--c-yellow) 70%,var(--c-ink));   /* 밝은 바탕 위 노랑 글자 (대비 3.2) */
   /* 밤 화면 역할 색: 새 색 없이 위 색을 섞어 만듦 */
   --c-night-fg:color-mix(in srgb,var(--c-paper) 88%,var(--c-glow));
   --c-night-muted:color-mix(in srgb,var(--c-paper) 62%,var(--c-night));
@@ -50,7 +51,7 @@
   --bg:color-mix(in srgb,var(--c-night) calc(var(--dark)*100%),var(--c-paper));--fg:var(--c-ink);--fg2:var(--c-muted);--rule:var(--c-line);
 }
 html[data-dim="on"]{--fg2:color-mix(in srgb,var(--c-ink) 75%,var(--c-muted));--rule:color-mix(in srgb,var(--c-ink) 25%,var(--bg))}
-html[data-night="on"]{--fg:var(--c-night-fg);--fg2:color-mix(in srgb,var(--c-night-fg) 72%,var(--bg));--rule:var(--c-night-line)}
+html[data-night="on"]{--c-point:var(--c-yellow);--fg:var(--c-night-fg);--fg2:color-mix(in srgb,var(--c-night-fg) 72%,var(--bg));--rule:var(--c-night-line)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--t-body)/1.7 var(--font);word-break:keep-all;overflow-wrap:break-word;
@@ -114,9 +115,10 @@ section{scroll-margin-top:64px}
 /* ---------- 첫 화면 ---------- */
 .hero{padding:var(--s6) 0 var(--s7);border-top:0}
 .hero-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s5);align-items:center}
-.hero h1{line-height:1.12}
 .soft{color:var(--fg2);transition:color var(--dur) var(--ease)}
-.hero-name{font-size:var(--t-hero);font-weight:700;line-height:1;white-space:nowrap;margin-bottom:var(--s4)}
+.hero-name{font-size:var(--t-hero);font-weight:700;line-height:1;white-space:nowrap;letter-spacing:0;margin-bottom:var(--s3)}
+.hero-name .pt{color:var(--c-point)}
+.hero-sub{font-size:var(--t-h2);font-weight:500;line-height:1.4}
 .hero-act{margin-top:var(--s5)}
 .kw-line{margin-top:var(--s5);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);font-weight:600}
 .kw-line a{text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:var(--s3)}
@@ -252,8 +254,8 @@ footer{padding:var(--s5) 0 var(--s6)}
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="hero-name" lang="en">TAP TRAY</p>
-      <h1><span class="ph">손끝으로 톡 켜는</span> <span class="ph">수납형</span> <span class="ph soft">데스크 램프</span></h1>
+      <h1 class="hero-name" lang="en"><span class="pt">TAP</span> TRAY</h1>
+      <p class="hero-sub"><span class="ph">손끝으로 톡 켜는</span> <span class="ph">수납형</span> <span class="ph soft">데스크 램프</span></p>
       <div class="hero-act"><a class="btn" href="#try">TAP!</a></div>
       <div class="kw-line"><a href="#kw1">Minimal</a><a href="#kw2">Welcoming</a><a href="#kw3">Versatile</a></div>
     </div>
@@ -372,7 +374,7 @@ footer{padding:var(--s5) 0 var(--s6)}
         <div class="tok"><span class="sw" style="background:#E3A41C"></span><span>노랑, 반투명 하우징</span><code>--c-yellow #E3A41C</code></div>
         <div class="tok"><span class="sw" style="background:#FFB238"></span><span>빛, 켜진 상태에만</span><code>--c-glow #FFB238</code></div>
         <div class="tok"><span class="sw" style="background:#1C150E"></span><span>밤, 밝기를 낮췄을 때의 바탕</span><code>--c-night #1C150E</code></div>
-        <p class="small" style="margin:var(--s4) 0 var(--s2)">이미지 바탕과 밤 화면 색은 위 색을 섞어서 사용. 켜진 밝기가 낮을수록 바탕이 밤 색에 가까워짐</p>
+        <p class="small" style="margin:var(--s4) 0 var(--s2)">이미지 바탕, 밤 화면 색, 첫 화면 TAP 글자색(노랑 70% + 잉크)은 위 색을 섞어서 사용. 켜진 밝기가 낮을수록 바탕이 밤 색에 가까워짐</p>
         <div class="tok"><span class="sw" style="background:var(--c-panel)"></span><span>이미지 바탕, 구분선 55%와 종이색</span><code>--c-panel</code></div>
         <div class="tok"><span class="sw" style="background:var(--c-night-fg)"></span><span>밤 글자, 종이색 88%와 빛</span><code>--c-night-fg</code></div>
         <div class="tok"><span class="sw" style="background:var(--c-night-muted)"></span><span>밤 보조 글자, 종이색 62%와 밤</span><code>--c-night-muted</code></div>
@@ -381,6 +383,7 @@ footer{padding:var(--s5) 0 var(--s6)}
       <div>
         <h3>Typography, Pretendard</h3>
         <div class="type-row"><div style="font-size:var(--t-hero);font-weight:700;line-height:1">TAP TRAY</div><code>--t-hero 첫 화면 제품 이름 44~76 / 700 / 행간 1</code></div>
+        <div class="type-row"><div style="font-size:var(--t-h2);font-weight:500;line-height:1.4">손끝으로 톡 켜는 수납형 데스크 램프</div><code>--t-h2 첫 화면 설명 19~26 / 500 / 행간 1.4</code></div>
         <div class="type-row"><div style="font-size:var(--t-display);font-weight:600;line-height:1.18">Minimal</div><code>--t-display 제목 28~48 / 600 / 행간 1.18</code></div>
         <div class="type-row"><div style="font-size:var(--t-h2);font-weight:600;line-height:1.3">Welcoming</div><code>--t-h2 소제목 19~26 / 600 / 행간 1.3</code></div>
         <div class="type-row"><div style="font-size:var(--t-h3);font-weight:600;line-height:1.45">Versatile</div><code>--t-h3 항목 17 / 600 / 행간 1.45</code></div>
