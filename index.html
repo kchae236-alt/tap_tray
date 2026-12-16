@@ -27,16 +27,16 @@
   --c-night-line:color-mix(in srgb,var(--c-muted) 40%,var(--c-night));
   /* 글꼴 */
   --font:'Pretendard Variable',Pretendard,system-ui,sans-serif;
-  --t-hero:clamp(44px,5.4vw,76px);
-  --t-display:clamp(28px,4vw,48px);
-  --t-h2:clamp(19px,2.2vw,26px);
-  --t-h3:17px;
-  --t-lead:15px;
+  --t-hero:clamp(40px,4.4vw,60px);
+  --t-display:clamp(26px,3.2vw,40px);
+  --t-h2:clamp(18px,1.9vw,22px);
+  --t-h3:16px;
+  --t-lead:14px;
   --t-body:14px;
   --t-ui:13px;
   --t-small:12px;
   /* 간격 */
-  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:64px;--s7:104px;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:56px;--s7:88px;
   /* 반경: 실물 형태에서 */
   --r-touch:50%;       /* 지름 60mm 터치 동그라미 */
   --r-tray:999px;      /* 트레이 양 끝의 반원 */
@@ -64,7 +64,7 @@ h1{font-size:var(--t-display);line-height:1.18;font-weight:600;letter-spacing:-.
 h2{font-size:var(--t-h2);line-height:1.3;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
 h3{font-size:var(--t-h3);line-height:1.45;font-weight:600}
 .small{font-size:var(--t-small);line-height:1.6;color:var(--fg2);transition:color var(--dur) var(--ease)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 var(--s4)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 var(--s4)}
 section{padding:var(--s7) 0}
 .lead{font-size:var(--t-lead);line-height:1.75;color:var(--fg2);max-width:38em;transition:color var(--dur) var(--ease)}
 .num{font-variant-numeric:tabular-nums}
@@ -114,7 +114,7 @@ section{scroll-margin-top:64px}
 
 /* ---------- 첫 화면 ---------- */
 .hero{padding:var(--s6) 0 var(--s7);border-top:0}
-.hero-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s5);align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:center}
 .soft{color:var(--fg2);transition:color var(--dur) var(--ease)}
 .hero-name{font-size:var(--t-hero);font-weight:700;line-height:1;white-space:nowrap;letter-spacing:0;margin-bottom:var(--s3)}
 .hero-name .pt{color:var(--c-point)}
@@ -126,7 +126,7 @@ section{scroll-margin-top:64px}
 .shot{position:relative;aspect-ratio:4/3;overflow:hidden}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity var(--dur) var(--ease)}
 .shot .off{object-fit:contain;object-position:right center}
-.hero .shot{aspect-ratio:5/4;margin-right:calc(-1*var(--s4))}
+.hero .shot{aspect-ratio:4/3;margin-right:calc(-1*var(--s4))}
 
 /* ---------- 직접 눌러 보기: 트레이 모양 판 위의 터치 동그라미 ---------- */
 .try{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s6);align-items:center}
@@ -435,12 +435,12 @@ html.rv .reveal.in{opacity:1;transform:none}
       </div>
       <div>
         <h3>Typography, Pretendard</h3>
-        <div class="type-row"><div style="font-size:var(--t-hero);font-weight:700;line-height:1">TAP TRAY</div><code>--t-hero 첫 화면 제품 이름 44~76 / 700 / 행간 1</code></div>
-        <div class="type-row"><div style="font-size:var(--t-h3);line-height:1.5">손끝으로 톡 켜는 수납형 데스크 램프</div><code>--t-h3 첫 화면 설명 17 / 400 / 행간 1.5</code></div>
-        <div class="type-row"><div style="font-size:var(--t-display);font-weight:600;line-height:1.18">Minimal</div><code>--t-display 제목 28~48 / 600 / 행간 1.18</code></div>
-        <div class="type-row"><div style="font-size:var(--t-h2);font-weight:600;line-height:1.3">Welcoming</div><code>--t-h2 소제목 19~26 / 600 / 행간 1.3</code></div>
-        <div class="type-row"><div style="font-size:var(--t-h3);font-weight:600;line-height:1.45">Versatile</div><code>--t-h3 항목 17 / 600 / 행간 1.45</code></div>
-        <div class="type-row"><div style="font-size:var(--t-lead);line-height:1.75">섹션을 여는 설명 글</div><code>--t-lead 도입 글 15 / 400 / 행간 1.75</code></div>
+        <div class="type-row"><div style="font-size:var(--t-hero);font-weight:700;line-height:1">TAP TRAY</div><code>--t-hero 첫 화면 제품 이름 40~60 / 700 / 행간 1</code></div>
+        <div class="type-row"><div style="font-size:var(--t-h3);line-height:1.5">손끝으로 톡 켜는 수납형 데스크 램프</div><code>--t-h3 첫 화면 설명 16 / 400 / 행간 1.5</code></div>
+        <div class="type-row"><div style="font-size:var(--t-display);font-weight:600;line-height:1.18">Minimal</div><code>--t-display 제목 26~40 / 600 / 행간 1.18</code></div>
+        <div class="type-row"><div style="font-size:var(--t-h2);font-weight:600;line-height:1.3">Welcoming</div><code>--t-h2 소제목 18~22 / 600 / 행간 1.3</code></div>
+        <div class="type-row"><div style="font-size:var(--t-h3);font-weight:600;line-height:1.45">Versatile</div><code>--t-h3 항목 16 / 600 / 행간 1.45</code></div>
+        <div class="type-row"><div style="font-size:var(--t-lead);line-height:1.75">섹션을 여는 설명 글</div><code>--t-lead 도입 글 14 / 400 / 행간 1.75</code></div>
         <div class="type-row"><div>트레이를 톡 치면 켜집니다.</div><code>--t-body 본문과 표 14 / 400 / 행간 1.7</code></div>
         <div class="type-row"><div style="font-size:var(--t-ui);font-weight:500">램프 연결</div><code>--t-ui 버튼과 상태 표시 13 / 500</code></div>
         <div class="type-row"><div class="small">설명과 캡션</div><code>--t-small 작은 글 12 / 400 / 행간 1.6</code></div>
@@ -453,8 +453,8 @@ html.rv .reveal.in{opacity:1;transform:none}
         <div class="space-row"><code>s3</code><i style="width:16px"></i><span class="num">16px</span></div>
         <div class="space-row"><code>s4</code><i style="width:24px"></i><span class="num">24px</span></div>
         <div class="space-row"><code>s5</code><i style="width:40px"></i><span class="num">40px</span></div>
-        <div class="space-row"><code>s6</code><i style="width:64px"></i><span class="num">64px</span></div>
-        <div class="space-row"><code>s7</code><i style="width:104px"></i><span class="num">104px</span></div>
+        <div class="space-row"><code>s6</code><i style="width:56px"></i><span class="num">56px</span></div>
+        <div class="space-row"><code>s7</code><i style="width:88px"></i><span class="num">88px</span></div>
         <p class="small" style="margin-top:var(--s3)">휴대폰: s6 40px, s7 72px. 판넬: 같은 색과 글꼴, 글자와 간격만 크게</p>
       </div>
       <div>
