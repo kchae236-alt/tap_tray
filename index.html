@@ -87,6 +87,11 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88
 .nav a{text-decoration:none;color:var(--fg2);transition:color var(--dur-step) var(--ease)}
 .nav a:hover{color:var(--fg)}
 section{scroll-margin-top:56px}
+/* 한 화면에 한 섹션: 데스크톱에서 섹션마다 최소 한 화면 높이, 내용은 세로 가운데 */
+@media (min-width:821px){
+  main > section{min-height:calc(100svh - 56px);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+  main > section > .wrap{width:100%}
+}
 .state{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-ui)}
 .btn{font:500 var(--t-ui)/1 var(--font);color:var(--fg);background:transparent;border:1.5px solid var(--fg);border-radius:var(--r-tray);
   padding:10px 18px;min-height:40px;cursor:pointer;transition:background-color var(--dur-step) var(--ease),color var(--dur-step) var(--ease),border-color var(--dur) var(--ease)}
