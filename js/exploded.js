@@ -1,4 +1,4 @@
-// 탭트레이 3D 분해도: 실물 치수(mm)로 만든 단순 모델
+// 탭트레이 3D 분해도: '접이식 램프 모델' 3D의 형태를 부품 5개로 나눔
 // 부품 5개: 헤드 덮개, 노란 하우징, 마개, 뚜껑과 통과 조명대, 바닥 몸통
 // 막대를 밀면 조립 ↔ 분해, 끌면 회전, 부품에 커서를 올리면 이름이 뜸
 import * as THREE from 'three';
@@ -20,7 +20,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 box.prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(28, 1, 10, 5000);
+const camera = new THREE.PerspectiveCamera(28, 1, 1, 500);
 scene.add(new THREE.HemisphereLight(0xfff6e8, 0x3a2e22, 1.6));
 const sun = new THREE.DirectionalLight(0xffffff, 1.9);
 sun.position.set(-250, 500, 400);
@@ -39,127 +39,113 @@ controls.autoRotate = !reduce;
 controls.autoRotateSpeed = .8;
 renderer.domElement.style.touchAction = 'pan-y'; // 휴대폰에서 세로 스크롤은 그대로
 
-// ---------- 재료
-const white = () => new THREE.MeshStandardMaterial({ color: col('--c-paper'), roughness: .75 });
-const yellow = () => new THREE.MeshStandardMaterial({ color: col('--c-yellow'), roughness: .5, emissive: col('--c-glow'), emissiveIntensity: .18 });
+// ---------- 모양: '접이식 램프 모델' 3D(바닥 B, 원통)의 형태를 그대로 옮김. 단위 cm
+const white = () => { const m = new THREE.MeshStandardMaterial({ color: col('--c-paper'), roughness: .6 }); m.side = THREE.DoubleSide; return m; };
+const yellow = () => new THREE.MeshStandardMaterial({ color: col('--c-yellow'), roughness: .45, emissive: col('--c-glow'), emissiveIntensity: .18 });
 
-// ---------- 모양 도우미
-function rrect(w, d, r) {             // 둥근 사각형 (가로 w, 세로 d)
-  const s = new THREE.Shape(), x = -w / 2, y = -d / 2;
-  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
-  s.lineTo(x + w, y + d - r); s.quadraticCurveTo(x + w, y + d, x + w - r, y + d);
-  s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r);
-  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+function rrShape(w, h, r, cx = 0, path) {          // 둥근 사각형 (가운데 cx)
+  const s = path || new THREE.Shape(), x = cx - w / 2, y = -h / 2, P = Math.PI;
+  r = Math.max(.01, Math.min(r, w / 2 - .001, h / 2 - .001));
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -P / 2, 0, false);
+  s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, P / 2, false);
+  s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, P / 2, P, false);
+  s.lineTo(x, y + r); s.absarc(x + r, y + r, r, P, P * 1.5, false);
   return s;
 }
-function rrectPath(w, d, r, dx = 0) {
-  const p = new THREE.Path(), x = -w / 2 + dx, y = -d / 2;
-  p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.quadraticCurveTo(x + w, y, x + w, y + r);
-  p.lineTo(x + w, y + d - r); p.quadraticCurveTo(x + w, y + d, x + w - r, y + d);
-  p.lineTo(x + r, y + d); p.quadraticCurveTo(x, y + d, x, y + d - r);
-  p.lineTo(x, y + r); p.quadraticCurveTo(x, y, x + r, y);
-  return p;
-}
-// 바닥 판처럼 위로 쌓는 모양: shape를 바닥에 눕혀 높이 h만큼 세움
-function slab(shape, h, y0) {
-  const g = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false, curveSegments: 24 });
-  g.rotateX(-Math.PI / 2); g.translate(0, y0, 0);
+function extrude(shape, depth, bev) {
+  const g = new THREE.ExtrudeGeometry(shape, { depth: Math.max(depth - 2 * bev, .01), bevelEnabled: bev > 0,
+    bevelThickness: bev, bevelSize: bev, bevelSegments: 3, curveSegments: 24 });
+  g.translate(0, 0, -(depth - 2 * bev) / 2);
   return g;
 }
-// 헤드처럼 가로로 긴 모양: 단면 shape(가로 z, 세로 y)를 x 방향으로 길이 len만큼
-function bar(shape, len, x0) {
-  const g = new THREE.ExtrudeGeometry(shape, { depth: len, bevelEnabled: false, curveSegments: 24 });
-  g.rotateY(Math.PI / 2); g.translate(x0, 0, 0);
-  return g;
+function slabY(shape, y0, y1, bev) {                // 바닥에 눕혀 y0~y1 높이로 세움
+  const g = extrude(shape, y1 - y0, bev); g.rotateX(-Math.PI / 2); g.translate(0, (y0 + y1) / 2, 0); return g;
 }
-function arch(w, h) {                 // 위가 둥근 꽉 찬 단면
-  const s = new THREE.Shape(), r = w / 2;
-  s.moveTo(-r, 0); s.lineTo(r, 0); s.lineTo(r, h - r);
-  s.absarc(0, h - r, r, 0, Math.PI, false); s.lineTo(-r, 0);
-  return s;
-}
-function archShell(w, h, t) {         // 위가 둥글고 아래가 열린 껍데기 단면
-  const s = new THREE.Shape(), r = w / 2;
-  s.moveTo(-r, 0); s.lineTo(-r, h - r);
-  s.absarc(0, h - r, r, Math.PI, 0, true);
-  s.lineTo(r, 0); s.lineTo(r - t, 0); s.lineTo(r - t, h - r);
-  s.absarc(0, h - r, r - t, 0, Math.PI, false);
-  s.lineTo(-r + t, 0); s.lineTo(-r, 0);
-  return s;
+function alongX(shape, x0, x1, bev) {               // 단면을 x 방향으로 x0~x1만큼 뽑음
+  const g = extrude(shape, x1 - x0, bev); g.rotateY(Math.PI / 2); g.translate((x0 + x1) / 2, 0, 0); return g;
 }
 
-// ---------- 치수 (mm). 바닥 230 × 78, 전체 높이 230
-const W = 230, D = 78, R = 18;
-// 렌더 앞모습에서 잰 위치: 통 중심 x -71, 조명대는 통 안 뒤쪽 왼편, 헤드는 바닥 왼쪽 끝에서 197mm
-const cupX = -71, postX = -86, postZ = -14;
-const headY = 176, headH = 54, headW = 35, headL = 197, headX0 = -118;
-const notch = [5, 49];                // U자 홈 x 범위 (폭 44)
-const endDrop = 8;                    // 홈 오른쪽 끝 덩어리는 조금 낮음
+// 치수 (cm)
+const BASE_L = 26, BASE_W = 9, YB = .15;
+const PB_FLOOR = YB + 2.6, PB_TOP = PB_FLOOR + .2, B_R = 3, B_F = .5, B_WALL = .3, CYL_H = 9.5;
+const B_CX = -(BASE_L / 2) + .6 + B_R + B_F + .2, B_TOP = PB_TOP + CYL_H;
+const TOUCH_X = 7.6, SPLIT = PB_FLOOR - .7;         // SPLIT: 바닥 몸통과 뚜껑이 나뉘는 높이
+const POST_L = 20, POST_X = B_CX - (B_R - .9);
+const HX0 = -2.4, HX1 = 18.6, HY0 = -3.2, HY1 = 1, HD = 3.9, WT = .3, BR = 1.5;
+const WIN = { x0: 11.4, x1: 15.8, y0: -1.3, r: .5 };
+const CY = HY1 - BR, HYB = HY1 + 1.2, CYB = HYB - BR;
+const HEAD = new THREE.Vector3(POST_X, PB_TOP + 1.2 + POST_L, 0);   // 헤드 기준점 (조명대 끝)
+const POST_TOP = POST_L + (HYB - WT);
 
 const parts = [];
-function part(name, meshes, offset) {
-  const g = new THREE.Group();
-  meshes.forEach(m => g.add(m));
+function part(name, meshes, offset, origin) {
+  const g = new THREE.Group(), inner = new THREE.Group();
+  if (origin) inner.position.copy(origin);
+  meshes.forEach(m => inner.add(m)); g.add(inner);
   g.userData = { name, offset: new THREE.Vector3(...offset) };
   g.traverse(o => { if (o.isMesh) o.userData.part = g; });
   scene.add(g); parts.push(g);
   return g;
 }
+const M = (geo, mat) => new THREE.Mesh(geo, mat);
 
-// 1 헤드 덮개: 위가 둥근 껍데기, U자 홈 자리에는 아래 벽만 남김
-{
-  const m = white(), t = 2.4, cut = 20;
-  const zc = postZ;
-  const left = new THREE.Mesh(bar(archShell(headW, headH, t), notch[0] - headX0, headX0), m);
-  const right = new THREE.Mesh(bar(archShell(headW, headH - endDrop, t), headX0 + headL - notch[1], notch[1]), m);
-  const wallShape = new THREE.Shape();
-  wallShape.moveTo(-headW / 2, 0); wallShape.lineTo(-headW / 2 + t, 0); wallShape.lineTo(-headW / 2 + t, cut); wallShape.lineTo(-headW / 2, cut);
-  const wallShape2 = new THREE.Shape();
-  wallShape2.moveTo(headW / 2 - t, 0); wallShape2.lineTo(headW / 2, 0); wallShape2.lineTo(headW / 2, cut); wallShape2.lineTo(headW / 2 - t, cut);
-  const w1 = new THREE.Mesh(bar(wallShape, notch[1] - notch[0], notch[0]), m);
-  const w2 = new THREE.Mesh(bar(wallShape2, notch[1] - notch[0], notch[0]), m);
-  // 오른쪽 끝 마감
-  const end = new THREE.Mesh(bar(arch(headW, headH - endDrop), t, headX0 + headL - t), m);
-  [left, right, w1, w2, end].forEach(o => o.position.set(0, headY, zc));
-  part('헤드 덮개', [left, right, w1, w2, end], [0, 120, 0]);
-}
-// 2 노란 하우징: 빛이 나오는 노란 통
-{
-  const h = new THREE.Mesh(bar(arch(headW - 6, headH - 18), headL - 14, headX0 + 10), yellow());
-  h.position.set(0, headY + 3, postZ);
-  part('노란 하우징', [h], [0, 60, 0]);
-}
-// 3 마개: 하우징 왼쪽 끝을 막는 노란 뚜껑
-{
-  const c = new THREE.Mesh(bar(arch(headW - 6, headH - 18), 3, headX0 + 6), yellow());
-  c.position.set(0, headY + 3, postZ);
-  part('마개', [c], [-55, 60, 0]);
-}
-// 4 뚜껑과 통과 조명대: 트레이 판 + 펜꽂이 통 + 세로 기둥
+// 1 헤드 덮개: 판을 구부린 듯한 단면, 조명대 쪽은 1.2cm 높고, 오른쪽에 위와 옆이 함께 뚫린 U자 홈
 {
   const m = white();
-  const plate = new THREE.Mesh(slab(rrect(W, D, R), 3, 20), m);
-  const tray = rrect(W, D, R);
-  tray.holes.push(rrectPath(137, 62, 14, 41));
-  const rim = new THREE.Mesh(slab(tray, 4, 23), m);
-  const touch = new THREE.Mesh(new THREE.RingGeometry(28.5, 30, 64), new THREE.MeshStandardMaterial({ color: col('--c-line'), roughness: .9 }));
-  touch.rotation.x = -Math.PI / 2; touch.position.set(70, 23.05, 0);
-  const cupPts = [[28, 27], [30, 27], [30, 107], [28, 107], [28, 27]].map(([r, y]) => new THREE.Vector2(r, y));
-  const cup = new THREE.Mesh(new THREE.LatheGeometry(cupPts, 64), m);
-  cup.position.set(cupX, 0, 0);
-  const post = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, headY + 4 - 27, 32), m);
-  post.position.set(postX, 27 + (headY + 4 - 27) / 2, postZ);
-  part('뚜껑과 통, 조명대', [plate, rim, touch, cup, post], [0, 0, 0]);
+  function capShape(top) {
+    const s = new THREE.Shape(), H = HD / 2, P = Math.PI, cx = H - BR, cy = top - BR, ri = BR - WT;
+    s.moveTo(-H, cy); s.absarc(-cx, cy, BR, P, P / 2, true);
+    s.lineTo(cx, cy + BR); s.absarc(cx, cy, BR, P / 2, 0, true);
+    s.lineTo(H - WT, cy); s.absarc(cx, cy, ri, 0, P / 2, false);
+    s.lineTo(-cx, cy + ri); s.absarc(-cx, cy, ri, P / 2, P, false);
+    return s;
+  }
+  function sideWall() {
+    const s = new THREE.Shape(), P = Math.PI, rb = .6, a = WIN.x0, b = WIN.x1, yb = WIN.y0, r = WIN.r;
+    s.moveTo(HX0 + rb, HY0); s.lineTo(HX1 - rb, HY0); s.absarc(HX1 - rb, HY0 + rb, rb, -P / 2, 0, false);
+    s.lineTo(HX1, CY); s.lineTo(b, CY); s.lineTo(b, yb + r); s.absarc(b - r, yb + r, r, 0, -P / 2, true);
+    s.lineTo(a + r, yb); s.absarc(a + r, yb + r, r, -P / 2, -P, true);
+    s.lineTo(a, CYB); s.lineTo(HX0, CYB); s.lineTo(HX0, HY0 + rb); s.absarc(HX0 + rb, HY0 + rb, rb, P, P * 1.5, false);
+    return s;
+  }
+  const meshes = [M(alongX(capShape(HYB), HX0, WIN.x0, 0), m), M(alongX(capShape(HY1), WIN.x1, HX1, 0), m)];
+  const sw = sideWall();
+  [1, -1].forEach(k => { const w = M(extrude(sw, WT, 0), m); w.position.z = k * (HD / 2 - WT / 2); meshes.push(w); });
+  part('헤드 덮개', meshes, [0, 9, 0], HEAD);
 }
-// 5 바닥 몸통: 부품이 들어가는 아래 상자
+// 2 노란 하우징: 덮개 단면을 따라 위 모서리가 둥근 막대. 홈과 아랫면으로 보임
+const IX0 = 1, IX1 = 17.2, IY0 = -3, IY1 = .6, ID = HD - 2 * WT - .02;
+function hSection() {
+  const s = new THREE.Shape(), h = ID / 2, rt = BR - WT, rb = .3, P = Math.PI;
+  s.moveTo(-h + rb, IY0); s.lineTo(h - rb, IY0); s.absarc(h - rb, IY0 + rb, rb, -P / 2, 0, false);
+  s.lineTo(h, IY1 - rt); s.absarc(h - rt, IY1 - rt, rt, 0, P / 2, false);
+  s.lineTo(-h + rt, IY1); s.absarc(-h + rt, IY1 - rt, rt, P / 2, P, false);
+  s.lineTo(-h, IY0 + rb); s.absarc(-h + rb, IY0 + rb, rb, P, P * 1.5, false);
+  return s;
+}
+part('노란 하우징', [M(alongX(hSection(), IX0, IX1, .1), yellow())], [0, 4.5, 0], HEAD);
+// 3 마개: 하우징 끝을 막는 얇은 노란 판
+part('마개', [M(alongX(hSection(), IX0 - .35, IX0 - .05, 0), yellow())], [-5, 4.5, 0], HEAD);
+// 4 뚜껑과 통, 조명대: 앞쪽을 움푹하게 판 트레이 판 + 밑동이 퍼지는 원통 + 지름 1.8cm 조명대
 {
   const m = white();
-  const floor = new THREE.Mesh(slab(rrect(W, D, R), 2, 0), m);
-  const ring = rrect(W, D, R);
-  ring.holes.push(rrectPath(W - 5, D - 5, R - 2.5));
-  const wall = new THREE.Mesh(slab(ring, 18, 2), m);
-  part('바닥 몸통', [floor, wall], [0, -70, 0]);
+  const TR_X0 = B_CX + B_R + B_F + .8, TR_X1 = BASE_L / 2 - .6, TR_CX = (TR_X0 + TR_X1) / 2, TR_W = TR_X1 - TR_X0;
+  const plate = rrShape(BASE_L, BASE_W, 2.6);
+  plate.holes.push(rrShape(TR_W, BASE_W - 1.2, 2, TR_CX, new THREE.Path()));
+  const floor = rrShape(TR_W + .1, BASE_W - 1.1, 2.05, TR_CX);
+  const hole = new THREE.Path(); hole.absarc(TOUCH_X, 0, 3.15, 0, Math.PI * 2, true); floor.holes.push(hole);
+  const pad = new THREE.Shape(); pad.absarc(TOUCH_X, 0, 3, 0, Math.PI * 2, false);
+  const cp = [[0, PB_TOP - .01]];
+  for (let i = 0; i <= 12; i++) { const a = i / 12 * Math.PI / 2; cp.push([B_R + B_F - B_F * Math.sin(a), PB_TOP + B_F - B_F * Math.cos(a)]); }
+  cp.push([B_R, B_TOP - .15], [B_R - .05, B_TOP], [B_R - B_WALL + .05, B_TOP], [B_R - B_WALL, B_TOP - .15], [B_R - B_WALL, PB_TOP + .3], [0, PB_TOP + .3]);
+  const cyl = M(new THREE.LatheGeometry(cp.map(([x, y]) => new THREE.Vector2(x, y)), 96), m); cyl.position.x = B_CX;
+  const postG = new THREE.CylinderGeometry(.9, .9, POST_TOP + .5, 48); postG.translate(POST_X, PB_TOP + 1.2 + (POST_TOP - .5) / 2, 0);
+  const seat = M(new THREE.CylinderGeometry(1, 1, .6, 40), m); seat.position.set(POST_X, PB_TOP + .6, 0);
+  part('뚜껑과 통, 조명대', [M(slabY(plate, SPLIT, PB_TOP, .08), m), M(slabY(floor, SPLIT, PB_FLOOR, 0), m),
+    M(slabY(pad, PB_FLOOR - .6, PB_FLOOR - .5, 0), m), cyl, M(postG, m), seat], [0, 0, 0]);
 }
+// 5 바닥 몸통: 전자부품이 들어가는 판 몸통
+part('바닥 몸통', [M(slabY(rrShape(BASE_L, BASE_W, 2.6), YB, SPLIT, .1), white())], [0, -5, 0]);
 
 // ---------- 조립 ↔ 분해
 let t = 0, target = 0;
@@ -167,7 +153,7 @@ const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
 function place() {
   const e = ease(t);
   parts.forEach(p => p.position.copy(p.userData.offset).multiplyScalar(e));
-  controls.target.set(0, 115 + 25 * e, 0);
+  controls.target.set(0, 13 + 2 * e, 0);
 }
 range.addEventListener('input', () => { target = range.value / 100; if (reduce) t = target; });
 
@@ -179,7 +165,7 @@ function size() {
 }
 new ResizeObserver(size).observe(box);
 size();
-camera.position.set(340, 380, 930);
+camera.position.set(34, 38, 93);
 place();
 
 // ---------- 커서를 올리면 부품 이름
