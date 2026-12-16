@@ -142,6 +142,18 @@ section{scroll-margin-top:64px}
 .steps{list-style:none;margin:var(--s4) 0 0;padding:0}
 .steps li{padding:var(--s2) 0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:var(--s3);transition:border-color var(--dur) var(--ease)}
 .steps b{font-weight:600}
+/* 집중 타이머: 트레이 모양 진행 막대 */
+.focus{margin-top:var(--s5)}
+.focus-row{display:flex;align-items:baseline;gap:var(--s3);margin-top:var(--s3)}
+.focus-time{font-size:var(--t-display);font-weight:600;line-height:1}
+.focus-phase{color:var(--fg2)}
+.focus-bar{height:8px;border-radius:var(--r-tray);background:var(--rule);overflow:hidden;margin-top:var(--s3)}
+.focus-bar i{display:block;height:100%;width:0;background:var(--c-yellow);border-radius:inherit;transition:width 1s linear}
+.focus-btns{display:flex;align-items:center;gap:var(--s4);margin-top:var(--s4);flex-wrap:wrap}
+.focus-btns label{display:flex;align-items:center;gap:var(--s2);cursor:pointer}
+/* 시간이 끝날 때 빛이 세 번 숨 쉬듯 깜빡임 */
+html.cue .glow{animation:breathe 1s var(--ease) 3}
+@keyframes breathe{50%{opacity:.1}}
 
 /* ---------- 키워드 ---------- */
 .feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s6);align-items:center;margin-top:var(--s6)}
@@ -213,6 +225,7 @@ footer{padding:var(--s5) 0 var(--s6)}
   .state .label{display:none}
   .nav{display:none}
   .bar{height:56px}
+  #stateTimer{display:none}
   .msg{top:72px;width:max-content;padding:var(--s2) var(--s4);gap:var(--s2)}
   .msg-t{flex-direction:column;gap:0}
   .msg b{font-size:var(--t-body);white-space:normal;word-break:keep-all}
@@ -238,7 +251,7 @@ footer{padding:var(--s5) 0 var(--s6)}
         <rect class="light" x="4" y="9" width="30" height="13" rx="3"/>
         <path class="cover" d="M2 24 V4 H12 V14 Q12 17 15 17 H23 Q26 17 26 14 V4 H36 V24"/>
       </svg>
-      <span class="num"><span class="label">램프 </span><span id="stateText">꺼짐</span></span>
+      <span class="num"><span class="label">램프 </span><span id="stateText">꺼짐</span><span id="stateTimer"></span></span>
     </div>
     <button class="btn" id="connectBtn" aria-pressed="false">램프 연결</button>
   </div>
@@ -343,6 +356,16 @@ footer{padding:var(--s5) 0 var(--s6)}
           <li><b>톡톡</b><span>켜져 있으면 완전히 꺼지고, 꺼져 있으면 켜집니다</span></li>
         </ol>
         <p class="small" style="margin-top:var(--s4)" id="tryNote">트레이를 누르면 화면이 램프처럼 반응합니다. '램프 연결'을 누르면 실물 램프도 함께 움직입니다.</p>
+        <div class="focus" id="focus">
+          <h3>Focus Timer</h3>
+          <p class="small" style="margin-top:var(--s1)">25분 집중하고 5분 쉽니다. 시간이 끝나면 램프가 세 번 숨 쉬듯 깜빡여 알려 줍니다.</p>
+          <div class="focus-row"><p class="focus-time num" id="focusTime">25:00</p><p class="focus-phase" id="focusPhase">대기</p></div>
+          <div class="focus-bar" aria-hidden="true"><i id="focusFill"></i></div>
+          <div class="focus-btns">
+            <button class="btn" id="focusBtn">집중 시작</button>
+            <label class="small"><input type="checkbox" id="focusDemo"> 데모 (25초, 5초)</label>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -409,6 +432,7 @@ footer{padding:var(--s5) 0 var(--s6)}
           <tr><th>터치 자리</th><td>반경 50%, 실물의 지름 60mm 터치 자리</td></tr>
           <tr><th>트레이 반원</th><td>양 끝 반원. 버튼, 조작 판, 메시지에만</td></tr>
           <tr><th>U자 창</th><td>헤드 덮개의 홈 모양. 상태 표시에만</td></tr>
+          <tr><th>숨쉬기</th><td>집중, 휴식 시간이 끝날 때 빛이 1초에 한 번씩 세 번 깜빡임</td></tr>
           <tr><th>켜짐</th><td class="num"><code>--dur-on</code> 400ms</td></tr>
           <tr><th>단계 변경</th><td class="num"><code>--dur-step</code> 300ms</td></tr>
           <tr><th>꺼짐</th><td class="num"><code>--dur-off</code> 800ms</td></tr>
@@ -423,6 +447,7 @@ footer{padding:var(--s5) 0 var(--s6)}
         <div class="comp">
           <svg class="notch" viewBox="0 0 38 26" aria-hidden="true"><rect class="house" x="4" y="9" width="30" height="13" rx="3"/><rect class="light" x="4" y="9" width="30" height="13" rx="3"/><path class="cover" d="M2 24 V4 H12 V14 Q12 17 15 17 H23 Q26 17 26 14 V4 H36 V24"/></svg>
           <span>상태 창. 밝기만큼 노랗게 채워지는 U자 창과 글자 한 줄</span></div>
+        <div class="comp"><span class="focus-bar" style="width:160px;margin:0" aria-hidden="true"><i style="width:60%"></i></span><span>집중 타이머. 남은 시간과 트레이 모양 진행 막대</span></div>
         <div class="comp"><span class="btn" style="pointer-events:none">램프 연결</span><span class="btn" style="pointer-events:none;background:var(--c-yellow);border-color:var(--c-yellow);color:var(--c-ink)">연결됨</span><span>버튼. 트레이 반원 모서리, 연결되면 노랑</span></div>
         <div class="comp"><span class="btn" style="pointer-events:none;background:var(--c-yellow);border-color:var(--c-yellow);color:var(--c-ink)">안녕하세요! 오늘 하루도 수고하세요.</span><span>메시지. 램프가 켜질 때 3초 동안 표시</span></div>
         <div class="comp"><span style="display:flex;gap:var(--s2);width:160px"><i style="flex:1;height:8px;background:var(--c-yellow)"></i><i style="flex:1;height:8px;background:var(--c-yellow)"></i><i style="flex:1;height:8px;background:var(--rule)"></i><i style="flex:1;height:8px;background:var(--rule)"></i></span><span>밝기 막대. 램프 밝기 4단계와 같은 4칸</span></div>
@@ -489,7 +514,10 @@ footer{padding:var(--s5) 0 var(--s6)}
   // 램프가 켜질 때 메시지를 잠깐 띄움
   const msg = document.getElementById('msg');
   let msgTimer = null;
-  function showMsg() {
+  const msgText = msg.querySelector('b');
+  const GREETING = msgText.textContent;
+  function showMsg(text) {
+    msgText.textContent = text || GREETING;
     msg.classList.add('show');
     clearTimeout(msgTimer);
     msgTimer = setTimeout(() => msg.classList.remove('show'), 3200);
@@ -515,7 +543,7 @@ footer{padding:var(--s5) 0 var(--s6)}
 
   // 화면만으로 동작 (램프 연결 전, 휴대폰)
   function localTap() { if (!isOn) { isOn = true; level = LEVELS[0]; render('on'); } else { level = nextLevel(level); render('step'); } }
-  function localDouble() { if (isOn) { isOn = false; render('off'); } else { isOn = true; level = LEVELS[0]; render('on'); } }
+  function localDouble() { if (isOn) { isOn = false; render('off'); stopLocalPomo(); } else { isOn = true; level = LEVELS[0]; render('on'); } }
 
   function ping() { touch.classList.remove('ping'); void touch.offsetWidth; touch.classList.add('ping'); }
 
@@ -544,6 +572,13 @@ footer{padding:var(--s5) 0 var(--s6)}
       isOn = nowOn;
       level = nowOn ? lvNum : 0;
       render(kind);
+    } else if (line.startsWith('F,')) {
+      const [, ph, sec] = line.split(',');
+      const p = parseInt(ph, 10) || 0, l = parseInt(sec, 10) || 0;
+      if (p !== pomo) { total = l; if (p) showMsg(p === 1 ? MSG_FOCUS : MSG_BREAK); }
+      pomo = p; left = l; drawPomo();
+    } else if (line === 'E,FOCUS_END') { cueWeb(MSG_FOCUS_END);
+    } else if (line === 'E,BREAK_END') { cueWeb(MSG_BREAK_END);
     } else if (line.startsWith('E,')) {
       ping();
     }
@@ -565,6 +600,7 @@ footer{padding:var(--s5) 0 var(--s6)}
       connectBtn.textContent = '연결됨';
       connectBtn.setAttribute('aria-pressed', 'true');
       showMsg();                           // 연결되면 바로 인사
+      stopLocalPomo();
       setTimeout(() => send('?'), 1800);   // 보드가 재시작한 뒤 현재 상태 요청
       const decoder = new TextDecoderStream();
       port.readable.pipeTo(decoder.writable).catch(() => {});
@@ -610,6 +646,48 @@ footer{padding:var(--s5) 0 var(--s6)}
     urlEl.textContent = '배포 주소를 넣으면 여기에 QR이 나타납니다.';
   }
 
+  // ---- 집중 타이머 (뽀모도로): 연결하면 램프가 시간을 재고, 아니면 화면에서 잼
+  const LENS = { normal: [25 * 60, 5 * 60], demo: [25, 5] };
+  const MSG_FOCUS = '25분 집중을 시작합니다.', MSG_BREAK = '5분 쉬어 갑니다.';
+  const MSG_FOCUS_END = '집중 시간이 끝났습니다. 5분 쉬어 갑니다.', MSG_BREAK_END = '다시 집중할 시간입니다.';
+  const focusTime = document.getElementById('focusTime'), focusPhase = document.getElementById('focusPhase');
+  const focusFill = document.getElementById('focusFill'), focusBtn = document.getElementById('focusBtn');
+  const focusDemo = document.getElementById('focusDemo'), stateTimer = document.getElementById('stateTimer');
+  let pomo = 0, left = 0, total = 0, pomoTimer = null;
+  const lens = () => focusDemo.checked ? LENS.demo : LENS.normal;
+  const fmt = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
+  function drawPomo() {
+    focusTime.textContent = fmt(pomo ? left : lens()[0]);
+    focusPhase.textContent = pomo === 1 ? '집중' : pomo === 2 ? '휴식' : '대기';
+    focusFill.style.width = pomo && total ? `${(1 - left / total) * 100}%` : '0%';
+    focusBtn.textContent = pomo ? '멈춤' : '집중 시작';
+    stateTimer.textContent = pomo ? `, ${pomo === 1 ? '집중' : '휴식'} ${fmt(left)}` : '';
+  }
+  function cueWeb(text) {
+    root.classList.remove('cue'); void root.offsetWidth; root.classList.add('cue');
+    setTimeout(() => root.classList.remove('cue'), 3000);
+    showMsg(text);
+  }
+  function localPhase(p) {
+    pomo = p; total = left = lens()[p - 1];
+    isOn = true; level = p === 1 ? LEVELS[0] : LEVELS[2];
+    render('step'); showMsg(p === 1 ? MSG_FOCUS : MSG_BREAK); drawPomo();
+    clearInterval(pomoTimer);
+    pomoTimer = setInterval(() => {
+      left = Math.max(0, left - 1); drawPomo();
+      if (left > 0) return;
+      clearInterval(pomoTimer);
+      cueWeb(p === 1 ? MSG_FOCUS_END : MSG_BREAK_END);
+      pomoTimer = setTimeout(() => localPhase(p === 1 ? 2 : 1), 3000);
+    }, 1000);
+  }
+  function stopLocalPomo() { clearInterval(pomoTimer); clearTimeout(pomoTimer); pomo = 0; drawPomo(); }
+  focusBtn.addEventListener('click', () => {
+    if (writer) { send(pomo ? 'x' : focusDemo.checked ? 'q' : 'p'); return; }
+    if (pomo) stopLocalPomo(); else localPhase(1);
+  });
+  focusDemo.addEventListener('change', () => { if (!pomo) drawPomo(); });
+  drawPomo();
   render('off');
 })();
 </script>
