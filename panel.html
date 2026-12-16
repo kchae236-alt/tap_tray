@@ -69,7 +69,7 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 .kw-line span{display:inline-flex;align-items:center;gap:var(--s3)}
 .kw-line span+span::before{content:"";flex:none;width:calc(18*var(--k));height:calc(8*var(--k));border:calc(1.3*var(--k)) solid var(--c-yellow);border-radius:calc(5*var(--k));background:radial-gradient(circle at 70% 50%,var(--c-yellow) calc(1.8*var(--k)),transparent calc(2.3*var(--k)))}
 .hero{margin-right:-30mm}
-.hero img{height:170mm;object-fit:contain;background:none}
+.hero img{height:186mm;object-fit:contain;background:none}
 
 /* 오른쪽 9칸 안의 격자: 3칸짜리와 4칸짜리 두 가지만 씀 */
 .g3,.g4{display:grid;gap:var(--s4)}
@@ -162,9 +162,9 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
   <div class="pad row hero-kw">
     <div class="side"><h2>Keyword</h2></div>
     <div class="g3">
-      <div class="kw main"><p class="kw-index">Keyword 1, Form</p><h3>Minimal</h3><p>버튼 없이 트레이의 터치 자리로만 조작합니다.</p></div>
-      <div class="kw"><p class="kw-index">Keyword 2, Experience</p><h3>Welcoming</h3><p>켜질 때 노란 빛과 '안녕하세요! 오늘 하루도 수고하세요.' 메시지가 나옵니다.</p></div>
-      <div class="kw"><p class="kw-index">Keyword 3, Use</p><h3>Versatile</h3><p>조명에 트레이와 펜꽂이 통을 더했습니다.</p></div>
+      <div class="kw main"><p class="kw-index">Keyword 1, Form</p><h3>Minimal</h3><p>버튼 없이 터치 자리로만 켭니다.</p></div>
+      <div class="kw"><p class="kw-index">Keyword 2, Experience</p><h3>Welcoming</h3><p>켜지면 노란 빛과 인사 메시지가 나옵니다.</p></div>
+      <div class="kw"><p class="kw-index">Keyword 3, Use</p><h3>Versatile</h3><p>조명에 트레이와 펜꽂이를 더했습니다.</p></div>
     </div>
   </div>
 
@@ -183,9 +183,9 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
   <div class="pad row tint flip">
     <div class="side"><h2>Detail</h2></div>
     <div class="detail">
-      <figure><img src="img/d1_notch.jpg" alt="헤드 U자 홈"><figcaption>U자 홈과 노란 하우징, Keyword 2</figcaption></figure>
-      <figure><img src="img/d2_touch.jpg" alt="트레이와 터치 자리"><figcaption>터치 자리 1mm 단차, Keyword 1</figcaption></figure>
-      <figure><img src="img/d3_cup.jpg" alt="펜꽂이 통과 조명대"><figcaption>통 뒷벽에 붙은 조명대, Keyword 3</figcaption></figure>
+      <figure><img src="img/d1_notch.jpg" alt="헤드 U자 홈"><figcaption>U자 홈과 하우징</figcaption></figure>
+      <figure><img src="img/d2_touch.jpg" alt="트레이와 터치 자리"><figcaption>1mm 터치 자리</figcaption></figure>
+      <figure><img src="img/d3_cup.jpg" alt="펜꽂이 통과 조명대"><figcaption>통 뒤 조명대</figcaption></figure>
     </div>
   </div>
 
@@ -194,15 +194,15 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
     <div class="side">
       <h2>Interaction</h2>
       <ol class="steps">
-        <li><b>톡</b><span>0.4초에 걸쳐 100%로 켜집니다</span></li>
-        <li><b>다시 톡</b><span class="num">무드에 따라 밝기를 조절합니다 (70, 40, 15%)</span></li>
-        <li><b>톡톡</b><span>0.35초 안에 두 번 누르면 켜고 끕니다</span></li>
+        <li><b>톡</b><span>켜기</span></li>
+        <li><b>다시 톡</b><span class="num">밝기 70, 40, 15%</span></li>
+        <li><b>톡톡</b><span>켜기, 끄기</span></li>
       </ol>
     </div>
     <div class="g3 use">
-      <figure><img src="img/photo/use-1.jpg" data-fallback="img/d2_touch.jpg" data-fallback-alt="트레이와 터치 자리 렌더" alt="책상에 앉아 트레이를 눌러 램프를 켜는 사람"><figcaption><b>공부를 시작할 때</b> 한 번 눌러 켭니다.</figcaption></figure>
-      <figure><img src="img/photo/use-2.jpg" data-fallback="img/m6_low_night.jpg" data-fallback-alt="침대 옆 협탁에서 켜진 램프 렌더" alt="켜 둔 램프 옆에서 이어폰이 놓인 트레이에 열쇠를 올려 두는 손"><figcaption><b>밤에</b> 15%로 낮추고 열쇠를 트레이에 둡니다.</figcaption></figure>
-      <figure><img src="img/photo/use-3.jpg" data-fallback="img/d3_cup.jpg" data-fallback-alt="펜꽂이 통과 조명대 렌더" alt="손가락으로 트레이의 터치 자리를 누르는 모습"><figcaption><b>자리를 뜰 때</b> 두 번 눌러 끕니다.</figcaption></figure>
+      <figure><img src="img/photo/use-1.jpg" data-fallback="img/d2_touch.jpg" data-fallback-alt="트레이와 터치 자리 렌더" alt="책상에 앉아 트레이를 눌러 램프를 켜는 사람"><figcaption><b>공부할 때</b> 톡</figcaption></figure>
+      <figure><img src="img/photo/use-2.jpg" data-fallback="img/m6_low_night.jpg" data-fallback-alt="침대 옆 협탁에서 켜진 램프 렌더" alt="켜 둔 램프 옆에서 이어폰이 놓인 트레이에 열쇠를 올려 두는 손"><figcaption><b>밤에</b> 15%</figcaption></figure>
+      <figure><img src="img/photo/use-3.jpg" data-fallback="img/d3_cup.jpg" data-fallback-alt="펜꽂이 통과 조명대 렌더" alt="손가락으로 트레이의 터치 자리를 누르는 모습"><figcaption><b>나갈 때</b> 톡톡</figcaption></figure>
     </div>
   </div>
 
@@ -221,13 +221,13 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
   <div class="pad row grow">
     <div class="side">
       <h2>Design Elements</h2>
-      <p class="story"><b>Open Housing</b>노란 하우징을 숨기지 않고 U자 홈 사이로 드러내, 꺼져 있을 때도 램프가 사람을 반기게 했습니다. 빛이 나오는 곳을 형태로 보여 주고, 색은 그 부품 하나에만 줬습니다.</p>
+      <p class="story"><b>Open Housing</b>노란 하우징을 드러내, 꺼져 있어도 램프가 반겨 줍니다.</p>
     </div>
     <div class="g4 elems">
-      <div><b>분위기 Mood</b><span class="small">Keyword 2, Welcoming</span><p>노란 빛과 켜질 때 나오는 메시지</p></div>
-      <div><b>형태 Shape</b><span class="small">Keyword 3, Versatile</span><p>트레이와 펜꽂이 통이 된 바닥</p></div>
-      <div><b>디테일 Detail</b><span class="small">Keyword 1, Minimal</span><p>1mm 낮게 판 지름 60mm 터치 자리</p></div>
-      <div><b>CMF</b><span class="small">Keyword 1, Minimal</span><p>흰 PLA와 반투명 노랑 PLA</p></div>
+      <div><b>분위기 Mood</b><span class="small">Keyword 2, Welcoming</span><p>노란 빛과 인사</p></div>
+      <div><b>형태 Shape</b><span class="small">Keyword 3, Versatile</span><p>트레이가 된 바닥</p></div>
+      <div><b>디테일 Detail</b><span class="small">Keyword 1, Minimal</span><p>1mm 터치 자리</p></div>
+      <div><b>CMF</b><span class="small">Keyword 1, Minimal</span><p>흰 PLA, 노랑 PLA</p></div>
     </div>
   </div>
 
@@ -246,7 +246,7 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
         <div><dt>전원</dt><dd>USB 5V 선 하나</dd></div>
       </dl>
       <div class="qr">
-        <p><span class="cta">QR을 찍어 웹사이트에 접속해 보세요</span><span id="pageUrl"></span></p>
+        <p><span class="cta">QR로 웹사이트 보기</span><span id="pageUrl"></span></p>
         <div id="qrbox" aria-label="웹사이트 주소 QR"></div>
       </div>
     </div>
