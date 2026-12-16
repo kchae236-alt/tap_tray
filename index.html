@@ -209,12 +209,12 @@ footer{padding:var(--s5) 0 var(--s6)}
 .chips i{width:12px;height:12px;border-radius:var(--r-touch);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c-ink) 15%,transparent)}
 
 /* ---------- 무드보드: 커서를 올리면 사진이 커짐 ---------- */
-.mood{columns:4 220px;column-gap:var(--s3);margin-top:var(--s5)}
+.mood{columns:6 140px;column-gap:var(--s3);margin-top:var(--s5)}
 .mb{margin:0 0 var(--s3);break-inside:avoid;position:relative}
 .mb img{display:block;width:100%;height:auto;border-radius:var(--r-img,0);transition:transform .45s var(--ease),box-shadow .45s var(--ease);cursor:zoom-in}
 .mb:hover{z-index:3}
 .mb:hover img{transform:scale(var(--zoom));box-shadow:0 18px 40px color-mix(in srgb,var(--c-ink) 28%,transparent)}
-:root{--zoom:1.45}
+:root{--zoom:1.8}
 
 /* ---------- 스크롤하면 천천히 나타남 ---------- */
 html.rv .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -243,7 +243,7 @@ html.rv .reveal.in{opacity:1;transform:none}
   .msg-t{flex-direction:column;gap:0}
   .msg b{font-size:var(--t-body);white-space:normal;word-break:keep-all}
 }
-@media (max-width:820px){.mood{columns:2}:root{--zoom:1.15}}
+@media (max-width:820px){.mood{columns:3}:root{--zoom:1.15}}
 @media (max-width:480px){.cmf-grid{grid-template-columns:minmax(0,1fr)}
   .use{grid-template-columns:minmax(0,1fr)}
   .gallery{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -343,26 +343,6 @@ html.rv .reveal.in{opacity:1;transform:none}
           <dt>색</dt><dd>몸체는 한 색으로 조용히 두고, 색은 빛이 나오는 부품 하나에만 줬습니다.</dd>
         </dl>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- 무드보드 -->
-<section id="mood">
-  <div class="wrap">
-    <h2>Mood</h2>
-    <div class="mood">
-      <figure class="mb"><img src="img/mood/mb01.jpg" alt="어두운 방에서 원판 갓 아래 따뜻한 빛을 내는 가는 기둥 램프" loading="lazy"></figure>
-      <figure class="mb"><img src="img/mood/mb02.jpg" alt="책상 모서리에 끼운 주황색 조명과 펜을 올려 둔 트레이" loading="lazy"></figure>
-      <figure class="mb"><img src="img/mood/mb03.jpg" alt="세로 홈이 있는 휴대폰 거치대 겸 연필꽂이" loading="lazy"></figure>
-      <figure class="mb"><img src="img/mood/mb04.jpg" alt="나무 수납장 위의 은색 원통 헤드 램프" loading="lazy"></figure>
-      <figure class="mb"><img src="img/mood/mb05.jpg" alt="흰 원통과 얇은 트레이가 붙은 하얀 소품" loading="lazy"></figure>
-      <figure class="mb"><img src="img/mood/mb06.jpg" alt="둥근 받침에서 위로 꺾인 하얀 스탠드" loading="lazy"></figure>
-      <figure class="mb"><img src="img/mood/mb07.jpg" alt="펼친 책 옆에서 빛을 내는 흰 버섯 모양 램프" loading="lazy"></figure>
-      <figure class="mb"><img src="img/mood/mb08.jpg" alt="위가 넓은 판으로 꺾이고 아래에 수납 칸이 있는 하얀 램프" loading="lazy"></figure>
-      <figure class="mb"><img src="img/mood/mb09.jpg" alt="어두운 배경 속 얇은 알루미늄 램프 헤드의 빛" loading="lazy"></figure>
-      <figure class="mb"><img src="img/mood/mb10.jpg" alt="검은 철 프레임에 주황 통과 접시를 올린 책상 정리함" loading="lazy"></figure>
-      <figure class="mb"><img src="img/mood/mb11.jpg" alt="세로 홈이 있는 베이지 정리함에 꽂힌 노트와 연필" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -472,7 +452,7 @@ html.rv .reveal.in{opacity:1;transform:none}
           <tr><th>꺼짐</th><td class="num"><code>--dur-off</code> 800ms</td></tr>
           <tr><th>곡선</th><td>ease-in-out, 아두이노 페이드와 같은 식</td></tr>
           <tr><th>나타나기</th><td>스크롤해서 화면에 들어오면 0.9초 동안 28px 위로 올라오며 나타남</td></tr>
-          <tr><th>확대</th><td>무드보드 사진에 커서를 올리면 1.45배 (휴대폰 1.15배)</td></tr>
+          <tr><th>확대</th><td>무드보드 사진에 커서를 올리면 1.8배 (휴대폰 1.15배)</td></tr>
         </table>
       </div>
       <div style="grid-column:1/-1">
@@ -488,6 +468,26 @@ html.rv .reveal.in{opacity:1;transform:none}
         <div class="comp"><ul class="chips" style="margin:0" aria-hidden="true"><li><i style="background:#2B4C9B"></i></li><li><i style="background:#F08A3C"></i></li></ul><span>색 칩. CMF 시안의 재료 색, 화면 색 7개와 별개</span></div>
         <div class="comp"><span style="display:flex;gap:var(--s2);width:160px"><i style="flex:1;height:8px;background:var(--c-yellow)"></i><i style="flex:1;height:8px;background:var(--c-yellow)"></i><i style="flex:1;height:8px;background:var(--rule)"></i><i style="flex:1;height:8px;background:var(--rule)"></i></span><span>밝기 막대. 램프 밝기 4단계와 같은 4칸</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- 무드보드 -->
+<section id="mood">
+  <div class="wrap">
+    <h2>Mood</h2>
+    <div class="mood">
+      <figure class="mb"><img src="img/mood/mb01.jpg" alt="어두운 방에서 원판 갓 아래 따뜻한 빛을 내는 가는 기둥 램프" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb02.jpg" alt="책상 모서리에 끼운 주황색 조명과 펜을 올려 둔 트레이" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb03.jpg" alt="세로 홈이 있는 휴대폰 거치대 겸 연필꽂이" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb04.jpg" alt="나무 수납장 위의 은색 원통 헤드 램프" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb05.jpg" alt="흰 원통과 얇은 트레이가 붙은 하얀 소품" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb06.jpg" alt="둥근 받침에서 위로 꺾인 하얀 스탠드" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb07.jpg" alt="펼친 책 옆에서 빛을 내는 흰 버섯 모양 램프" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb08.jpg" alt="위가 넓은 판으로 꺾이고 아래에 수납 칸이 있는 하얀 램프" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb09.jpg" alt="어두운 배경 속 얇은 알루미늄 램프 헤드의 빛" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb10.jpg" alt="검은 철 프레임에 주황 통과 접시를 올린 책상 정리함" loading="lazy"></figure>
+      <figure class="mb"><img src="img/mood/mb11.jpg" alt="세로 홈이 있는 베이지 정리함에 꽂힌 노트와 연필" loading="lazy"></figure>
     </div>
   </div>
 </section>
