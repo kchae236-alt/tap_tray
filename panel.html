@@ -14,13 +14,14 @@
   --c-paper:#F6F0E6;--c-ink:#2A2119;--c-muted:#7A6B5B;--c-line:#E4D9C8;
   --c-yellow:#E3A41C;--c-glow:#FFB238;--c-night:#1C150E;
   --c-panel:color-mix(in srgb,var(--c-line) 55%,var(--c-paper));
+  --c-point:color-mix(in srgb,var(--c-yellow) 70%,var(--c-ink));
   --c-night-fg:color-mix(in srgb,var(--c-paper) 88%,var(--c-glow));
   --c-night-muted:color-mix(in srgb,var(--c-paper) 62%,var(--c-night));
   --c-night-line:color-mix(in srgb,var(--c-muted) 40%,var(--c-night));
   --font:'Pretendard Variable',Pretendard,system-ui,sans-serif;
   /* 판넬 배율: 웹 토큰의 px 값에 1.15pt를 곱함 */
   --k:1.15pt;
-  --t-display:calc(56*var(--k));--t-h2:calc(31*var(--k));--t-h3:calc(19*var(--k));
+  --t-hero:calc(88*var(--k));--t-display:calc(56*var(--k));--t-h2:calc(31*var(--k));--t-h3:calc(19*var(--k));
   --t-lead:calc(17*var(--k));--t-body:calc(15*var(--k));--t-small:calc(12.5*var(--k));
   --s1:calc(4*var(--k));--s2:calc(8*var(--k));--s3:calc(16*var(--k));--s4:calc(24*var(--k));
   --s5:calc(40*var(--k));--s6:calc(64*var(--k));--s7:calc(104*var(--k));
@@ -58,8 +59,9 @@ figcaption{font-size:var(--t-small);line-height:1.5;color:var(--c-muted);margin-
 .notch{width:calc(38*var(--k));height:calc(26*var(--k));flex:none}
 .notch .cover{fill:none;stroke:var(--c-ink);stroke-width:2}
 .notch .house{fill:var(--c-yellow)}
-.top h1{margin-top:var(--s4)}
-.top .lead{margin-top:var(--s4)}
+.top h1{margin-top:var(--s5);font-size:var(--t-hero);font-weight:700;line-height:1;letter-spacing:0;white-space:nowrap}
+.top h1 .pt{color:var(--c-point)}
+.top .sub{margin-top:var(--s3);font-size:var(--t-h2);font-weight:500;line-height:1.4}
 .kw-line{margin-top:var(--s4);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-weight:600;font-size:var(--t-h3)}
 .kw-line span{display:inline-flex;align-items:center;gap:var(--s4)}
 .kw-line span+span::before{content:"";flex:none;width:calc(22*var(--k));height:calc(10*var(--k));border:calc(1.5*var(--k)) solid var(--c-yellow);border-radius:calc(6*var(--k));background:radial-gradient(circle at 70% 50%,var(--c-yellow) calc(2.2*var(--k)),transparent calc(2.7*var(--k)))}
@@ -132,8 +134,8 @@ figcaption{font-size:var(--t-small);line-height:1.5;color:var(--c-muted);margin-
         <svg class="logo" viewBox="0 0 26 24" aria-hidden="true"><rect x="4" y="2" width="20" height="5" rx="1.5"/><rect class="win" x="16" y="3.2" width="5" height="2.6" rx=".6"/><rect x="6.2" y="7" width="1.8" height="6"/><rect x="4.5" y="12" width="5.4" height="7.5" rx=".8"/><rect x="2" y="19" width="22" height="3.2" rx="1.6"/></svg>
         TAP TRAY
       </div>
-      <h1><span class="ph">손끝으로 톡 켜는</span> <span class="ph">수납형</span> <span class="ph soft">데스크 램프</span></h1>
-      <p class="lead">탭트레이는 바닥 트레이를 톡 치면 켜지는 램프입니다. 트레이와 펜꽂이 통에 책상 위 작은 물건을 모아 둡니다.</p>
+      <h1 lang="en"><span class="pt">TAP</span> TRAY</h1>
+      <p class="sub"><span class="ph">손끝으로 톡 켜는</span> <span class="ph">수납형</span> <span class="ph soft">데스크 램프</span></p>
       <div class="kw-line"><span>Minimal</span><span>Welcoming</span><span>Versatile</span></div>
     </div>
     <figure class="hero"><img src="img/m0_main.png" alt="정면에서 본 탭트레이 램프"></figure>
@@ -213,7 +215,7 @@ figcaption{font-size:var(--t-small);line-height:1.5;color:var(--c-muted);margin-
   <!-- 키워드에서 나온 실물 요소 -->
   <div class="pad row">
     <h2>Design Elements</h2>
-    <p class="story"><b>Open Housing</b> 노란 하우징을 숨기지 않고 U자 홈으로 드러냈습니다. 꺼져 있어도 책상에 노란 색이 남고, 색은 빛이 나오는 부품 하나에만 줬습니다.</p>
+    <p class="story"><b>Open Housing</b> 노란 하우징을 숨기지 않고 U자 홈 사이로 드러내, 꺼져 있을 때도 램프가 사람을 반기게 했습니다. 빛이 나오는 곳을 형태로 보여 주고, 색은 그 부품 하나에만 줬습니다.</p>
     <div class="elems">
       <div><b>분위기 Mood</b><span class="small">Keyword 2, Welcoming</span><p>노란 빛과 켜질 때 나오는 메시지</p></div>
       <div><b>형태 Shape</b><span class="small">Keyword 3, Versatile</span><p>트레이와 펜꽂이 통이 된 바닥</p></div>
