@@ -58,7 +58,7 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 .ph{display:inline-block}
 
 /* 첫 줄: 이름, 컨셉, 대표 이미지 (왼쪽 글은 아래 섹션 이름과 같은 선에서 시작) */
-.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--s5);align-items:center;padding-top:16mm;padding-bottom:calc(30*var(--k))}
+.top{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--s5);align-items:center;padding-top:16mm;padding-bottom:calc(30*var(--k))}
 .brand{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-small);font-weight:600}
 .logo{width:calc(20*var(--k));height:calc(18*var(--k));flex:none;fill:currentColor}
 .logo .win{fill:var(--c-yellow)}
@@ -68,7 +68,8 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 .kw-line{margin-top:var(--s5);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);font-weight:600;font-size:var(--t-body)}
 .kw-line span{display:inline-flex;align-items:center;gap:var(--s3)}
 .kw-line span+span::before{content:"";flex:none;width:calc(18*var(--k));height:calc(8*var(--k));border:calc(1.3*var(--k)) solid var(--c-yellow);border-radius:calc(5*var(--k));background:radial-gradient(circle at 70% 50%,var(--c-yellow) calc(1.8*var(--k)),transparent calc(2.3*var(--k)))}
-.hero img{aspect-ratio:9/4;object-fit:contain;background:none}
+.hero{margin-right:-30mm}
+.hero img{height:166mm;object-fit:contain;background:none}
 
 /* 오른쪽 9칸 안의 격자: 3칸짜리와 4칸짜리 두 가지만 씀 */
 .g3,.g4{display:grid;gap:var(--s4)}
@@ -81,13 +82,13 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 .kw.main h3{font-size:var(--t-h2)}
 .kw p{margin-top:var(--s2);font-size:var(--t-small);line-height:1.6}
 
-.views img{aspect-ratio:3/2;object-fit:cover}
+.views img{aspect-ratio:16/9;object-fit:cover;object-position:center 30%}
 
 /* 인터랙션: 단계는 왼쪽, 사진은 오른쪽 */
 .steps{list-style:none;padding:0;margin-top:var(--s3);font-size:var(--t-small);line-height:1.6}
 .steps li{display:grid;grid-template-columns:4em minmax(0,1fr);gap:var(--s2);padding:var(--s1) 0}
 .steps b{font-weight:600}
-.use img{aspect-ratio:16/10;object-fit:cover}
+.use img{aspect-ratio:16/9;object-fit:cover}
 .use figcaption b{color:var(--c-ink);font-weight:600}
 
 .cmf img{aspect-ratio:4/3;object-fit:cover}
@@ -127,9 +128,9 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 /* Views: 큰 사진 하나 + 작은 사진 셋 */
 .views{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:var(--s3)}
 .views figure:first-child{grid-row:1/3;display:flex;flex-direction:column}
-.views figure:first-child img{flex:1;aspect-ratio:auto;min-height:0}
+.views figure:first-child img{flex:1;aspect-ratio:auto;height:0;min-height:0;contain:size}
 .views figure:nth-child(4){grid-column:2/4}
-.views figure:nth-child(4) img{aspect-ratio:3/1;object-position:center 30%}
+.views figure:nth-child(4) img{aspect-ratio:11/3;object-position:center 30%}
 /* Detail: 넓은 사진 하나 + 정사각형 둘 */
 .detail{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:var(--s3)}
 .detail img{aspect-ratio:4/3}
