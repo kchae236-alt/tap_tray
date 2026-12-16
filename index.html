@@ -64,7 +64,7 @@ h1{font-size:var(--t-display);line-height:1.18;font-weight:600;letter-spacing:-.
 h2{font-size:var(--t-h2);line-height:1.3;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
 h3{font-size:var(--t-h3);line-height:1.45;font-weight:600}
 .small{font-size:var(--t-small);line-height:1.6;color:var(--fg2);transition:color var(--dur) var(--ease)}
-.wrap{max-width:980px;margin:0 auto;padding:0 var(--s4)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--s6)}
 section{padding:var(--s7) 0}
 .lead{font-size:var(--t-lead);line-height:1.75;color:var(--fg2);max-width:38em;transition:color var(--dur) var(--ease)}
 .num{font-variant-numeric:tabular-nums}
@@ -78,18 +78,18 @@ main,header,footer{position:relative;z-index:1}
 /* ---------- 상단 막대: 이름, 상태 창, 연결 ---------- */
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
   transition:background-color var(--dur) var(--ease)}
-.bar{display:flex;align-items:center;gap:var(--s3);height:56px}
+.bar{display:flex;align-items:center;gap:var(--s4);height:76px}
 .brand{display:flex;align-items:center;gap:var(--s2);font-weight:600;font-size:var(--t-lead);margin-right:auto;text-decoration:none;color:inherit}
 .logo{width:26px;height:24px;flex:none;fill:currentColor}
 .logo .win{fill:var(--c-yellow)}
 
-.nav{display:flex;gap:var(--s4);margin-right:var(--s4);font-size:var(--t-ui)}
+.nav{display:flex;gap:var(--s5);margin-right:var(--s5);font-size:var(--t-ui)}
 .nav a{text-decoration:none;color:var(--fg2);transition:color var(--dur-step) var(--ease)}
 .nav a:hover{color:var(--fg)}
-section{scroll-margin-top:56px}
+section{scroll-margin-top:76px}
 /* 한 화면에 한 섹션: 데스크톱에서 섹션마다 최소 한 화면 높이, 내용은 세로 가운데 */
 @media (min-width:821px){
-  main > section{min-height:calc(100svh - 56px);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+  main > section{min-height:calc(100svh - 76px);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
   main > section > .wrap{width:100%}
 }
 .state{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-ui)}
@@ -233,12 +233,28 @@ footer{padding:var(--s5) 0 var(--s6)}
 html.rv .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 html.rv .reveal.in{opacity:1;transform:none}
 
+/* ---------- 3D 분해도: 치수로 만든 모델, 막대로 조립과 분해 ---------- */
+.x3d{position:relative;aspect-ratio:4/5}
+.x3d canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;display:block}
+.x3d canvas:active{cursor:grabbing}
+.x3d > img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.x3d.ready > img{display:none}
+.x3d-tip{position:absolute;left:0;top:0;pointer-events:none;padding:4px 12px;border-radius:var(--r-tray);background:var(--c-yellow);color:var(--c-ink);
+  font:600 var(--t-small)/1.4 var(--font);white-space:nowrap;transform:translate(-50%,-150%);opacity:0;transition:opacity .2s var(--ease)}
+.x3d-tip.on{opacity:1}
+.x3d-ctrl{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s3);font-size:var(--t-small);color:var(--fg2)}
+.x3d-ctrl input{flex:1;accent-color:var(--c-yellow);cursor:pointer}
+.parts{list-style:none;padding:0;margin:var(--s3) 0 0;display:flex;flex-wrap:wrap;gap:var(--s2);font-size:var(--t-small)}
+.parts li{padding:3px 12px;border:1.5px solid var(--rule);border-radius:var(--r-tray);color:var(--fg2);cursor:default;transition:border-color .25s var(--ease),color .25s var(--ease)}
+.parts li.on{border-color:var(--c-yellow);color:var(--fg)}
+
 /* 태블릿 */
 @media (max-width:1100px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* 휴대폰 */
 @media (max-width:820px){
   :root{--s6:40px;--s7:64px}
   .wrap{padding:0 var(--s3)}
+  .bar{height:60px;gap:var(--s3)}
   .hero-grid,.try,.feat,.feat.main,.cmf,.link,.spec,.make,.ds,.qr{grid-template-columns:minmax(0,1fr)}
   .feat.rev .feat-img{order:0}
   .feat{gap:var(--s4)}
@@ -520,7 +536,21 @@ html.rv .reveal.in{opacity:1;transform:none}
   <div class="wrap">
     <h2>Spec</h2>
     <div class="spec">
-      <figure style="margin:0"><img src="img/x_exploded.jpg" alt="분해도. 아래부터 바닥 몸통, 뚜껑과 통과 조명대, 노란 하우징과 마개, 헤드 덮개" loading="lazy" width="1200" height="1500"><figcaption>분해도, 출력 부품 5개</figcaption></figure>
+      <figure style="margin:0">
+        <div class="x3d" id="x3d">
+          <img src="img/x_exploded.jpg" alt="분해도. 아래부터 바닥 몸통, 뚜껑과 통과 조명대, 노란 하우징과 마개, 헤드 덮개" loading="lazy" width="1200" height="1500">
+          <span class="x3d-tip" aria-hidden="true"></span>
+        </div>
+        <label class="x3d-ctrl"><span>조립</span><input type="range" id="x3dRange" min="0" max="100" value="0" aria-label="조립과 분해"><span>분해</span></label>
+        <ol class="parts">
+          <li data-part="헤드 덮개">헤드 덮개</li>
+          <li data-part="노란 하우징">노란 하우징</li>
+          <li data-part="마개">마개</li>
+          <li data-part="뚜껑과 통, 조명대">뚜껑과 통, 조명대</li>
+          <li data-part="바닥 몸통">바닥 몸통</li>
+        </ol>
+        <figcaption>분해도, 출력 부품 5개. 끌어서 돌려 볼 수 있습니다.</figcaption>
+      </figure>
       <table>
         <tr><th>크기</th><td class="num">가로 230 × 세로 78 × 높이 230 mm</td></tr>
         <tr><th>바닥</th><td class="num">두께 27mm, 트레이 137 × 66mm, 통 지름 60mm 높이 80mm</td></tr>
@@ -550,6 +580,8 @@ html.rv .reveal.in{opacity:1;transform:none}
   <div class="wrap small">탭트레이 램프, 디자인프로토타이핑 기말 Track A, 2025220005 김채은</div>
 </footer>
 
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="js/exploded.js"></script>
 <script src="js/qrcode.js"></script>
 <script>
 (() => {
