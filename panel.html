@@ -126,6 +126,8 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 /* 웹사이트에서 램프가 켜질 때 생기는 빛과 같은 그라데이션 */
 .top.tint{background:radial-gradient(70% 60% at 50% 0%,color-mix(in srgb,var(--c-glow) 50%,transparent),transparent 70%),var(--c-panel)}
 .row.hero-kw{background:var(--c-panel);padding-top:calc(18*var(--k))}
+/* Views와 Detail은 같은 바탕으로 한 덩어리 */
+.row.joined{padding-top:calc(6*var(--k))}
 /* 좌우 반전 줄: 내용 9칸이 왼쪽, 이름 3칸이 오른쪽 */
 .row.flip{grid-template-columns:minmax(0,9fr) minmax(0,3fr)}
 .row.flip .side{order:2}
@@ -180,7 +182,7 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
   </div>
 
   <!-- 디테일 -->
-  <div class="pad row tint flip">
+  <div class="pad row flip joined">
     <div class="side"><h2>Detail</h2></div>
     <div class="detail">
       <figure><img src="img/d1_notch.jpg" alt="헤드 U자 홈"><figcaption>U자 홈과 하우징</figcaption></figure>
@@ -190,7 +192,7 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
   </div>
 
   <!-- 인터랙션과 사용 장면 -->
-  <div class="pad row">
+  <div class="pad row tint">
     <div class="side">
       <h2>Interaction</h2>
       <ol class="steps">
@@ -207,7 +209,7 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
   </div>
 
   <!-- CMF -->
-  <div class="pad row tint cmf-row">
+  <div class="pad row cmf-row">
     <div class="side"><h2>CMF</h2></div>
     <div class="g4 cmf">
       <figure><img src="img/c5_tomato_cream.jpg" alt="빨강 바닥과 크림 헤드, 노란 하우징 조합"><figcaption><span class="chip"><i style="background:#C8402F"></i><i style="background:#F1ECE2"></i><i style="background:#E3A41C"></i></span>토마토와 크림</figcaption></figure>
@@ -218,7 +220,7 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
   </div>
 
   <!-- 키워드에서 나온 실물 요소 -->
-  <div class="pad row grow">
+  <div class="pad row tint grow">
     <div class="side">
       <h2>Design Elements</h2>
       <p class="story"><b>Open Housing</b>노란 하우징을 드러내, 꺼져 있어도 램프가 반겨 줍니다.</p>
