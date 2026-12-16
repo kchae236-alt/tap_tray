@@ -45,7 +45,7 @@ img{display:block;width:100%;height:auto;background:var(--c-panel)}
 
 .pad{padding:0 30mm}
 /* 모든 줄은 같은 12칸 격자: 왼쪽 3칸 = 섹션 이름과 설명, 오른쪽 9칸 = 내용 */
-.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:var(--s5);padding-top:calc(30*var(--k));padding-bottom:calc(30*var(--k))}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:var(--s5);padding-top:calc(26*var(--k));padding-bottom:calc(26*var(--k))}
 .row.tint{background:var(--c-panel)}
 .row.grow{flex:1}
 .row.tint img{background:var(--c-paper)}
@@ -68,7 +68,7 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 .kw-line{margin-top:var(--s5);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);font-weight:600;font-size:var(--t-body)}
 .kw-line span{display:inline-flex;align-items:center;gap:var(--s3)}
 .kw-line span+span::before{content:"";flex:none;width:calc(18*var(--k));height:calc(8*var(--k));border:calc(1.3*var(--k)) solid var(--c-yellow);border-radius:calc(5*var(--k));background:radial-gradient(circle at 70% 50%,var(--c-yellow) calc(1.8*var(--k)),transparent calc(2.3*var(--k)))}
-.hero img{aspect-ratio:2/1;object-fit:contain;background:none}
+.hero img{aspect-ratio:9/4;object-fit:contain;background:none}
 
 /* 오른쪽 9칸 안의 격자: 3칸짜리와 4칸짜리 두 가지만 씀 */
 .g3,.g4{display:grid;gap:var(--s4)}
@@ -81,17 +81,17 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 .kw.main h3{font-size:var(--t-h2)}
 .kw p{margin-top:var(--s2);font-size:var(--t-small);line-height:1.6}
 
-.views img{aspect-ratio:4/3;object-fit:cover}
+.views img{aspect-ratio:3/2;object-fit:cover}
 
 /* 인터랙션: 단계는 왼쪽, 사진은 오른쪽 */
 .steps{list-style:none;padding:0;margin-top:var(--s3);font-size:var(--t-small);line-height:1.6}
 .steps li{display:grid;grid-template-columns:4em minmax(0,1fr);gap:var(--s2);padding:var(--s1) 0}
 .steps b{font-weight:600}
-.use img{aspect-ratio:3/2;object-fit:cover}
+.use img{aspect-ratio:16/10;object-fit:cover}
 .use figcaption b{color:var(--c-ink);font-weight:600}
 
 .cmf img{aspect-ratio:4/3;object-fit:cover}
-.detail img{aspect-ratio:3/2;object-fit:cover}
+.detail img{object-fit:cover}
 .chip{display:inline-flex;width:calc(14*var(--k));height:calc(14*var(--k));border-radius:var(--r-touch);overflow:hidden;
   vertical-align:-.2em;margin-right:var(--s1);border:1px solid var(--c-line)}
 .chip i{flex:1}
@@ -117,13 +117,30 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 #qrbox svg path{fill:var(--c-ink)}
 .qr p{white-space:nowrap;font-size:var(--t-cap);line-height:1.5;color:var(--c-night-muted)}
 .qr .cta{display:block;color:var(--c-night-fg);font-size:var(--t-small);font-weight:600;margin-bottom:var(--s1)}
+
+/* 첫 화면과 키워드는 같은 바탕으로 한 덩어리 */
+.top.tint{background:var(--c-panel)}
+.row.hero-kw{background:var(--c-panel);padding-top:0}
+/* 좌우 반전 줄: 내용 9칸이 왼쪽, 이름 3칸이 오른쪽 */
+.row.flip{grid-template-columns:minmax(0,9fr) minmax(0,3fr)}
+.row.flip .side{order:2}
+/* Views: 큰 사진 하나 + 작은 사진 셋 */
+.views{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:var(--s3)}
+.views figure:first-child{grid-row:1/3;display:flex;flex-direction:column}
+.views figure:first-child img{flex:1;aspect-ratio:auto;min-height:0}
+.views figure:nth-child(4){grid-column:2/4}
+.views figure:nth-child(4) img{aspect-ratio:3/1;object-position:center 30%}
+/* Detail: 넓은 사진 하나 + 정사각형 둘 */
+.detail{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:var(--s3)}
+.detail img{aspect-ratio:4/3}
+.detail figure:first-child img{aspect-ratio:8/3}
 </style>
 </head>
 <body>
 <div class="sheet">
 
   <!-- 컨셉 -->
-  <div class="pad top">
+  <div class="pad top tint">
     <div>
       <div class="brand">
         <svg class="logo" viewBox="0 0 26 24" aria-hidden="true"><rect x="4" y="2" width="20" height="5" rx="1.5"/><rect class="win" x="16" y="3.2" width="5" height="2.6" rx=".6"/><rect x="6.2" y="7" width="1.8" height="6"/><rect x="4.5" y="12" width="5.4" height="7.5" rx=".8"/><rect x="2" y="19" width="22" height="3.2" rx="1.6"/></svg>
@@ -137,7 +154,7 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
   </div>
 
   <!-- 키워드 -->
-  <div class="pad row tint">
+  <div class="pad row hero-kw">
     <div class="side"><h2>Keyword</h2></div>
     <div class="g3">
       <div class="kw main"><p class="kw-index">Keyword 1, Form</p><h3>Minimal</h3><p>버튼 없이 트레이의 터치 자리로만 조작합니다.</p></div>
@@ -149,7 +166,7 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
   <!-- 여러 방향 -->
   <div class="pad row">
     <div class="side"><h2>Views</h2></div>
-    <div class="g4 views">
+    <div class="views">
       <figure><img src="img/m1_night.jpg" alt="밤 방 안에서 켜진 램프"><figcaption>켜진 모습</figcaption></figure>
       <figure><img src="img/m2_day.jpg" alt="꺼진 램프 앞모습"><figcaption>꺼진 모습</figcaption></figure>
       <figure><img src="img/m5_back_day.jpg" alt="뒤에서 본 램프와 USB 포트"><figcaption>뒤쪽, USB 포트</figcaption></figure>
@@ -157,8 +174,18 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
     </div>
   </div>
 
+  <!-- 디테일 -->
+  <div class="pad row tint flip">
+    <div class="side"><h2>Detail</h2></div>
+    <div class="detail">
+      <figure><img src="img/d1_notch.jpg" alt="헤드 U자 홈"><figcaption>U자 홈과 노란 하우징, Keyword 2</figcaption></figure>
+      <figure><img src="img/d2_touch.jpg" alt="트레이와 터치 자리"><figcaption>터치 자리 1mm 단차, Keyword 1</figcaption></figure>
+      <figure><img src="img/d3_cup.jpg" alt="펜꽂이 통과 조명대"><figcaption>통 뒷벽에 붙은 조명대, Keyword 3</figcaption></figure>
+    </div>
+  </div>
+
   <!-- 인터랙션과 사용 장면 -->
-  <div class="pad row tint">
+  <div class="pad row">
     <div class="side">
       <h2>Interaction</h2>
       <ol class="steps">
@@ -175,23 +202,13 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
   </div>
 
   <!-- CMF -->
-  <div class="pad row">
+  <div class="pad row tint flip">
     <div class="side"><h2>CMF</h2></div>
     <div class="g4 cmf">
       <figure><img src="img/c1_white_yellow.jpg" alt="흰색과 노랑 조합"><figcaption><span class="chip"><i style="background:#EFEDE7"></i><i style="background:#E3A41C"></i></span>흰색과 노랑</figcaption></figure>
       <figure><img src="img/c2_black_amber.jpg" alt="검정과 앰버 조합"><figcaption><span class="chip"><i style="background:#1E1E1E"></i><i style="background:#F2A33A"></i></span>검정과 앰버</figcaption></figure>
       <figure><img src="img/c3_white_oak.jpg" alt="흰색과 오크 조합"><figcaption><span class="chip"><i style="background:#EFEDE7"></i><i style="background:#D2AE7A"></i></span>흰색과 오크</figcaption></figure>
       <figure><img src="img/c4_white_orange.jpg" alt="흰색과 오렌지 조합"><figcaption><span class="chip"><i style="background:#EFEDE7"></i><i style="background:#F08A3C"></i></span>흰색과 오렌지</figcaption></figure>
-    </div>
-  </div>
-
-  <!-- 디테일 -->
-  <div class="pad row tint">
-    <div class="side"><h2>Detail</h2></div>
-    <div class="g3 detail">
-      <figure><img src="img/d1_notch.jpg" alt="헤드 U자 홈"><figcaption>U자 홈과 노란 하우징, Keyword 2</figcaption></figure>
-      <figure><img src="img/d2_touch.jpg" alt="트레이와 터치 자리"><figcaption>터치 자리 1mm 단차, Keyword 1</figcaption></figure>
-      <figure><img src="img/d3_cup.jpg" alt="펜꽂이 통과 조명대"><figcaption>통 뒷벽에 붙은 조명대, Keyword 3</figcaption></figure>
     </div>
   </div>
 
