@@ -90,9 +90,11 @@ function archShell(w, h, t) {         // 위가 둥글고 아래가 열린 껍�
 
 // ---------- 치수 (mm). 바닥 230 × 78, 전체 높이 230
 const W = 230, D = 78, R = 18;
-const cupX = -76, postZ = -20;
-const headY = 176, headH = 54, headW = 35, headL = 195, headX0 = -100;
-const notch = [38, 82];               // U자 홈 x 범위 (폭 44)
+// 렌더 앞모습에서 잰 위치: 통 중심 x -71, 조명대는 통 안 뒤쪽 왼편, 헤드는 바닥 왼쪽 끝에서 197mm
+const cupX = -71, postX = -86, postZ = -14;
+const headY = 176, headH = 54, headW = 35, headL = 197, headX0 = -118;
+const notch = [5, 49];                // U자 홈 x 범위 (폭 44)
+const endDrop = 8;                    // 홈 오른쪽 끝 덩어리는 조금 낮음
 
 const parts = [];
 function part(name, meshes, offset) {
@@ -109,7 +111,7 @@ function part(name, meshes, offset) {
   const m = white(), t = 2.4, cut = 20;
   const zc = postZ;
   const left = new THREE.Mesh(bar(archShell(headW, headH, t), notch[0] - headX0, headX0), m);
-  const right = new THREE.Mesh(bar(archShell(headW, headH, t), headX0 + headL - notch[1], notch[1]), m);
+  const right = new THREE.Mesh(bar(archShell(headW, headH - endDrop, t), headX0 + headL - notch[1], notch[1]), m);
   const wallShape = new THREE.Shape();
   wallShape.moveTo(-headW / 2, 0); wallShape.lineTo(-headW / 2 + t, 0); wallShape.lineTo(-headW / 2 + t, cut); wallShape.lineTo(-headW / 2, cut);
   const wallShape2 = new THREE.Shape();
@@ -117,36 +119,36 @@ function part(name, meshes, offset) {
   const w1 = new THREE.Mesh(bar(wallShape, notch[1] - notch[0], notch[0]), m);
   const w2 = new THREE.Mesh(bar(wallShape2, notch[1] - notch[0], notch[0]), m);
   // 오른쪽 끝 마감
-  const end = new THREE.Mesh(bar(arch(headW, headH), t, headX0 + headL - t), m);
+  const end = new THREE.Mesh(bar(arch(headW, headH - endDrop), t, headX0 + headL - t), m);
   [left, right, w1, w2, end].forEach(o => o.position.set(0, headY, zc));
   part('헤드 덮개', [left, right, w1, w2, end], [0, 120, 0]);
 }
 // 2 노란 하우징: 빛이 나오는 노란 통
 {
-  const h = new THREE.Mesh(bar(arch(headW - 6, headH - 10), 176, headX0 + 4), yellow());
+  const h = new THREE.Mesh(bar(arch(headW - 6, headH - 18), headL - 14, headX0 + 10), yellow());
   h.position.set(0, headY + 3, postZ);
   part('노란 하우징', [h], [0, 60, 0]);
 }
 // 3 마개: 하우징 왼쪽 끝을 막는 노란 뚜껑
 {
-  const c = new THREE.Mesh(bar(arch(headW - 4, headH - 6), 3, headX0 + .5), yellow());
-  c.position.set(0, headY + 2, postZ);
-  part('마개', [c], [-60, 60, 0]);
+  const c = new THREE.Mesh(bar(arch(headW - 6, headH - 18), 3, headX0 + 6), yellow());
+  c.position.set(0, headY + 3, postZ);
+  part('마개', [c], [-55, 60, 0]);
 }
 // 4 뚜껑과 통과 조명대: 트레이 판 + 펜꽂이 통 + 세로 기둥
 {
   const m = white();
   const plate = new THREE.Mesh(slab(rrect(W, D, R), 3, 20), m);
   const tray = rrect(W, D, R);
-  tray.holes.push(rrectPath(137, 62, 14, 38));
+  tray.holes.push(rrectPath(137, 62, 14, 41));
   const rim = new THREE.Mesh(slab(tray, 4, 23), m);
   const touch = new THREE.Mesh(new THREE.RingGeometry(28.5, 30, 64), new THREE.MeshStandardMaterial({ color: col('--c-line'), roughness: .9 }));
-  touch.rotation.x = -Math.PI / 2; touch.position.set(76, 23.05, 0);
+  touch.rotation.x = -Math.PI / 2; touch.position.set(70, 23.05, 0);
   const cupPts = [[28, 27], [30, 27], [30, 107], [28, 107], [28, 27]].map(([r, y]) => new THREE.Vector2(r, y));
   const cup = new THREE.Mesh(new THREE.LatheGeometry(cupPts, 64), m);
   cup.position.set(cupX, 0, 0);
   const post = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, headY + 4 - 27, 32), m);
-  post.position.set(cupX, 27 + (headY + 4 - 27) / 2, postZ);
+  post.position.set(postX, 27 + (headY + 4 - 27) / 2, postZ);
   part('뚜껑과 통, 조명대', [plate, rim, touch, cup, post], [0, 0, 0]);
 }
 // 5 바닥 몸통: 부품이 들어가는 아래 상자
@@ -177,7 +179,7 @@ function size() {
 }
 new ResizeObserver(size).observe(box);
 size();
-camera.position.set(640, 470, 940);
+camera.position.set(340, 380, 930);
 place();
 
 // ---------- 커서를 올리면 부품 이름
