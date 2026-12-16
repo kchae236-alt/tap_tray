@@ -76,7 +76,6 @@ figcaption{font-size:var(--t-small);line-height:1.5;color:var(--c-muted);margin-
 .kw h3{margin-top:var(--s1)}
 .kw.main h3{font-size:var(--t-h2);line-height:1.25}
 .kw p{margin-top:var(--s2)}
-.kw.main{border-left:4px solid var(--c-yellow);padding-left:var(--s4)}
 .map{margin-top:var(--s3);display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:var(--s1) var(--s3);font-size:var(--t-small);line-height:1.5}
 .map dt{color:var(--c-muted)}
 
@@ -87,7 +86,7 @@ figcaption{font-size:var(--t-small);line-height:1.5;color:var(--c-muted);margin-
 /* 사용 장면과 시나리오 */
 .use-row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s5)}
 .steps{list-style:none;padding:0;margin-top:var(--s3)}
-.steps li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:var(--s3);padding:var(--s2) 0;border-top:1px solid var(--c-line)}
+.steps li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:var(--s3);padding:var(--s2) 0}
 .steps b{font-weight:600}
 .use{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
 .use img{aspect-ratio:3/2;object-fit:cover}
@@ -106,25 +105,24 @@ figcaption{font-size:var(--t-small);line-height:1.5;color:var(--c-muted);margin-
 .story{margin-top:var(--s3);font-size:var(--t-body);line-height:1.6}
 .story b{font-weight:600;margin-right:var(--s2)}
 .elems{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin-top:var(--s3)}
-.elems div{border-top:2px solid var(--c-ink);padding-top:var(--s2)}
 .elems b{display:block;font-size:var(--t-h3);font-weight:600;line-height:1.4}
 .elems .small{display:block;margin-top:var(--s1)}
 .elems p{margin-top:var(--s2);font-size:var(--t-small);line-height:1.55}
 
 /* 아래 밤 띠: 사양과 QR */
 .band{margin-top:auto;background:var(--c-night);color:var(--c-night-fg);padding:var(--s3) 30mm 14mm;
-  display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--s5);align-items:start}
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s5);align-items:end}
 .band h2{font-size:var(--t-h3)}
 .spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--s4);margin-top:var(--s2)}
-.spec div{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:var(--s2) 0;border-top:1px solid var(--c-night-line);font-size:var(--t-small);line-height:1.5}
+.spec div{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:var(--s2) 0;font-size:var(--t-small);line-height:1.5}
 .spec dt{color:var(--c-night-muted)}
-.qr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s4);align-items:center}
+.qr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4);align-items:end;text-align:right}
 #qrbox{width:56mm;height:56mm;background:var(--c-paper);padding:4mm}
 #qrbox svg{width:100%;height:100%;display:block}
 #qrbox svg path{fill:var(--c-ink)}
-.qr p{font-size:var(--t-small);line-height:1.5;color:var(--c-night-muted)}
+.qr p{white-space:nowrap;font-size:var(--t-small);line-height:1.5;color:var(--c-night-muted)}
 .qr p b{display:block;color:var(--c-night-fg);font-size:var(--t-body);font-weight:600;margin-bottom:var(--s1)}
-.foot{grid-column:1/-1;font-size:var(--t-small);color:var(--c-night-muted);border-top:1px solid var(--c-night-line);padding-top:var(--s2)}
+.foot{grid-column:1/-1;font-size:var(--t-small);color:var(--c-night-muted);padding-top:var(--s2)}
 </style>
 </head>
 <body>
@@ -243,8 +241,8 @@ figcaption{font-size:var(--t-small);line-height:1.5;color:var(--c-muted);margin-
       </dl>
     </div>
     <div class="qr">
-      <div id="qrbox" aria-label="웹사이트 주소 QR"></div>
       <p><b>Mobile</b><span id="pageUrl"></span><br>디자인프로토타이핑 기말 Track A, 2025220005 김채은</p>
+      <div id="qrbox" aria-label="웹사이트 주소 QR"></div>
     </div>
   </div>
 </div>
