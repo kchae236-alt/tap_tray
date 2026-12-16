@@ -199,14 +199,22 @@ footer{padding:var(--s5) 0 var(--s6)}
 
 
 
-/* ---------- CMF: 색 시안 4개 ---------- */
-.cmf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin-top:var(--s5)}
-.cmf-grid figure{margin:0}
-.cmf-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--c-panel)}
-.cmf-grid figcaption b{display:block;color:var(--fg);font-size:var(--t-h3);font-weight:600;margin-top:var(--s1)}
-.chips{list-style:none;padding:0;margin:var(--s2) 0;display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
-.chips li{display:inline-flex;align-items:center;gap:var(--s1)}
-.chips i{width:12px;height:12px;border-radius:var(--r-touch);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c-ink) 15%,transparent)}
+/* ---------- CMF: 큰 사진 하나 + 색 버튼 4개 (누르거나 커서를 올리면 바뀜) ---------- */
+.cmf-view{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,3fr);gap:var(--s4);margin-top:var(--s5);align-items:stretch}
+.cmf-stage{position:relative;aspect-ratio:1600/945;overflow:hidden;background:var(--c-panel)}
+.cmf-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .6s var(--ease),transform .9s var(--ease)}
+.cmf-stage img.on{opacity:1;transform:none}
+.cmf-pick{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.cmf-btn{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s3);border:1.5px solid var(--rule);border-radius:var(--r-tray);background:none;color:var(--fg2);
+  font:400 var(--t-small)/1.45 var(--font);text-align:left;cursor:pointer;transition:border-color .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.cmf-btn:hover{transform:translateX(-4px)}
+.cmf-btn[aria-selected="true"]{border-color:var(--c-yellow);color:var(--fg)}
+.cmf-btn:focus-visible{outline:2px solid var(--c-yellow);outline-offset:3px}
+.sw{display:flex;flex:none}
+.sw i{width:22px;height:22px;border-radius:var(--r-touch);box-shadow:0 0 0 2px var(--bg),inset 0 0 0 1px color-mix(in srgb,var(--c-ink) 15%,transparent)}
+.sw i+i{margin-left:-6px}
+.chips{list-style:none;padding:0;margin:0;display:flex;gap:var(--s1)}
+.chips i{display:block;width:12px;height:12px;border-radius:var(--r-touch);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c-ink) 15%,transparent)}
 
 /* ---------- 무드보드: 커서를 올리면 사진이 커짐 ---------- */
 .mood{columns:6 140px;column-gap:var(--s3);margin-top:var(--s5)}
@@ -221,7 +229,7 @@ html.rv .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(
 html.rv .reveal.in{opacity:1;transform:none}
 
 /* 태블릿 */
-@media (max-width:1100px){.cmf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* 휴대폰 */
 @media (max-width:820px){
   :root{--s6:40px;--s7:72px}
@@ -243,8 +251,8 @@ html.rv .reveal.in{opacity:1;transform:none}
   .msg-t{flex-direction:column;gap:0}
   .msg b{font-size:var(--t-body);white-space:normal;word-break:keep-all}
 }
-@media (max-width:820px){.mood{columns:3}:root{--zoom:1.15}}
-@media (max-width:480px){.cmf-grid{grid-template-columns:minmax(0,1fr)}
+@media (max-width:820px){.cmf-view{grid-template-columns:minmax(0,1fr)}.cmf-pick{grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr))}.mood{columns:3}:root{--zoom:1.15}}
+@media (max-width:480px){
   .use{grid-template-columns:minmax(0,1fr)}
   .gallery{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .steps li{grid-template-columns:minmax(0,1fr);gap:var(--s1)}
@@ -387,11 +395,19 @@ html.rv .reveal.in{opacity:1;transform:none}
 <section id="cmf">
   <div class="wrap">
     <h2>CMF</h2>
-    <div class="cmf-grid">
-      <figure><img src="img/c5_tomato_cream.jpg" alt="빨강 바닥과 펜꽂이, 크림 헤드, 노란 하우징의 램프" loading="lazy" width="1600" height="945"><figcaption><b>토마토와 크림</b><ul class="chips"><li><i style="background:#C8402F"></i>바닥 <span class="num">#C8402F</span></li><li><i style="background:#F1ECE2"></i>헤드 <span class="num">#F1ECE2</span></li><li><i style="background:#E3A41C"></i>하우징 <span class="num">#E3A41C</span></li></ul>바닥은 빨강, 헤드는 크림으로 나눠 트레이가 먼저 보입니다.</figcaption></figure>
-      <figure><img src="img/c6_cobalt_orange.jpg" alt="몸 전체가 코발트이고 오렌지 하우징이 빛나는 램프" loading="lazy" width="1600" height="945"><figcaption><b>코발트와 오렌지</b><ul class="chips"><li><i style="background:#2B4C9B"></i>몸체 <span class="num">#2B4C9B</span></li><li><i style="background:#F08A3C"></i>하우징 <span class="num">#F08A3C</span></li></ul>보색 대비로 꺼져 있어도 하우징이 또렷하게 보입니다.</figcaption></figure>
-      <figure><img src="img/c7_two_green.jpg" alt="진한 초록 바닥과 옅은 초록 헤드, 앰버 하우징의 램프" loading="lazy" width="1600" height="945"><figcaption><b>두 톤 그린</b><ul class="chips"><li><i style="background:#2F4A3A"></i>바닥 <span class="num">#2F4A3A</span></li><li><i style="background:#8FA391"></i>헤드 <span class="num">#8FA391</span></li><li><i style="background:#F2A33A"></i>하우징 <span class="num">#F2A33A</span></li></ul>같은 초록의 진하고 옅은 두 톤으로 한 덩어리를 유지합니다.</figcaption></figure>
-      <figure><img src="img/c8_terracotta_sand.jpg" alt="테라코타 바닥과 샌드 헤드, 노란 하우징의 램프" loading="lazy" width="1600" height="945"><figcaption><b>테라코타와 샌드</b><ul class="chips"><li><i style="background:#B5583A"></i>바닥 <span class="num">#B5583A</span></li><li><i style="background:#D9C6A8"></i>헤드 <span class="num">#D9C6A8</span></li><li><i style="background:#E3A41C"></i>하우징 <span class="num">#E3A41C</span></li></ul>흙색 두 톤에 노란 빛을 더했습니다.</figcaption></figure>
+    <div class="cmf-view">
+      <div class="cmf-stage" role="tabpanel" aria-live="polite">
+        <img src="img/c5_tomato_cream.jpg" alt="토마토와 크림. 빨강 바닥과 펜꽂이, 크림 헤드, 노란 하우징" class="on" loading="lazy" width="1600" height="945">
+        <img src="img/c6_cobalt_orange.jpg" alt="코발트와 오렌지. 몸 전체 코발트, 오렌지 하우징" loading="lazy" width="1600" height="945">
+        <img src="img/c7_two_green.jpg" alt="두 톤 그린. 진한 초록 바닥, 옅은 초록 헤드, 앰버 하우징" loading="lazy" width="1600" height="945">
+        <img src="img/c8_terracotta_sand.jpg" alt="테라코타와 샌드. 테라코타 바닥, 샌드 헤드, 노란 하우징" loading="lazy" width="1600" height="945">
+      </div>
+      <div class="cmf-pick" role="tablist" aria-label="색 시안">
+        <button class="cmf-btn" role="tab" aria-selected="true" aria-label="토마토와 크림" data-i="0"><span class="sw"><i style="background:#C8402F"></i><i style="background:#F1ECE2"></i><i style="background:#E3A41C"></i></span><span class="hex num">#C8402F<br>#F1ECE2<br>#E3A41C</span></button>
+        <button class="cmf-btn" role="tab" aria-selected="false" aria-label="코발트와 오렌지" data-i="1"><span class="sw"><i style="background:#2B4C9B"></i><i style="background:#F08A3C"></i></span><span class="hex num">#2B4C9B<br>#F08A3C</span></button>
+        <button class="cmf-btn" role="tab" aria-selected="false" aria-label="두 톤 그린" data-i="2"><span class="sw"><i style="background:#2F4A3A"></i><i style="background:#8FA391"></i><i style="background:#F2A33A"></i></span><span class="hex num">#2F4A3A<br>#8FA391<br>#F2A33A</span></button>
+        <button class="cmf-btn" role="tab" aria-selected="false" aria-label="테라코타와 샌드" data-i="3"><span class="sw"><i style="background:#B5583A"></i><i style="background:#D9C6A8"></i><i style="background:#E3A41C"></i></span><span class="hex num">#B5583A<br>#D9C6A8<br>#E3A41C</span></button>
+      </div>
     </div>
   </div>
 </section>
@@ -452,6 +468,7 @@ html.rv .reveal.in{opacity:1;transform:none}
           <tr><th>꺼짐</th><td class="num"><code>--dur-off</code> 800ms</td></tr>
           <tr><th>곡선</th><td>ease-in-out, 아두이노 페이드와 같은 식</td></tr>
           <tr><th>나타나기</th><td>스크롤해서 화면에 들어오면 0.9초 동안 28px 위로 올라오며 나타남</td></tr>
+          <tr><th>색 바꾸기</th><td>CMF 사진이 0.6초 동안 겹쳐 바뀜</td></tr>
           <tr><th>확대</th><td>무드보드 사진에 커서를 올리면 1.8배 (휴대폰 1.15배)</td></tr>
         </table>
       </div>
@@ -465,7 +482,7 @@ html.rv .reveal.in{opacity:1;transform:none}
           <span>상태 창. 밝기만큼 노랗게 채워지는 U자 창과 글자 한 줄</span></div>
         <div class="comp"><span class="btn" style="pointer-events:none">램프 연결</span><span class="btn" style="pointer-events:none;background:var(--c-yellow);border-color:var(--c-yellow);color:var(--c-ink)">연결됨</span><span>버튼. 트레이 반원 모서리, 연결되면 노랑</span></div>
         <div class="comp"><span class="btn" style="pointer-events:none;background:var(--c-yellow);border-color:var(--c-yellow);color:var(--c-ink)">안녕하세요! 오늘 하루도 수고하세요.</span><span>메시지. 램프가 켜질 때 3초 동안 표시</span></div>
-        <div class="comp"><ul class="chips" style="margin:0" aria-hidden="true"><li><i style="background:#2B4C9B"></i></li><li><i style="background:#F08A3C"></i></li></ul><span>색 칩. CMF 시안의 재료 색, 화면 색 7개와 별개</span></div>
+        <div class="comp"><ul class="chips" style="margin:0" aria-hidden="true"><li><i style="background:#2B4C9B"></i></li><li><i style="background:#F08A3C"></i></li></ul><span>CMF 색 버튼. 누르거나 커서를 올리면 큰 사진이 그 색으로 바뀜. 칩 색은 재료 색이라 화면 색 7개와 별개</span></div>
         <div class="comp"><span style="display:flex;gap:var(--s2);width:160px"><i style="flex:1;height:8px;background:var(--c-yellow)"></i><i style="flex:1;height:8px;background:var(--c-yellow)"></i><i style="flex:1;height:8px;background:var(--rule)"></i><i style="flex:1;height:8px;background:var(--rule)"></i></span><span>밝기 막대. 램프 밝기 4단계와 같은 4칸</span></div>
       </div>
     </div>
@@ -673,12 +690,29 @@ html.rv .reveal.in{opacity:1;transform:none}
 
   // ---- 스크롤하면 천천히 나타남
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const items = document.querySelectorAll('main section:not(.hero) .wrap > *, main section:not(.hero) .feat, main section:not(.hero) .use > figure, .cmf-grid > figure, .mb, .ds > div');
+    const items = document.querySelectorAll('main section:not(.hero) .wrap > *, main section:not(.hero) .feat, main section:not(.hero) .use > figure, .mb, .ds > div');
     items.forEach(el => el.classList.add('reveal'));
     root.classList.add('rv');
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     items.forEach(el => io.observe(el));
   }
+
+  // ---- CMF: 색 버튼을 누르거나 커서를 올리면 큰 사진이 바뀜
+  const cmfImgs = document.querySelectorAll('.cmf-stage img'), cmfBtns = document.querySelectorAll('.cmf-btn');
+  const pickCmf = i => {
+    cmfImgs.forEach((im, k) => im.classList.toggle('on', k === i));
+    cmfBtns.forEach((b, k) => b.setAttribute('aria-selected', k === i ? 'true' : 'false'));
+  };
+  cmfBtns.forEach((b, i) => {
+    b.addEventListener('click', () => pickCmf(i));
+    b.addEventListener('mouseenter', () => pickCmf(i));
+    b.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const n = (i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1) + cmfBtns.length) % cmfBtns.length;
+      pickCmf(n); cmfBtns[n].focus();
+    });
+  });
 
   // ---- 무드보드: 가장자리 사진은 안쪽으로 커지게 (화면 밖으로 나가지 않음)
   document.querySelectorAll('.mb').forEach(f => f.addEventListener('mouseenter', () => {
