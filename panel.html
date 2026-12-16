@@ -44,6 +44,7 @@ img{display:block;width:100%;height:auto;background:var(--c-panel)}
 .pad{padding:0 30mm}
 .row{padding-top:var(--s3);padding-bottom:var(--s3)}
 .row.tint{background:var(--c-panel)}
+.row.grow{flex:1}
 .row.tint img{background:var(--c-paper)}
 .top{padding-bottom:var(--s3)}
 h1{font-size:var(--t-display);line-height:1.15;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
@@ -117,10 +118,11 @@ figcaption{font-size:var(--t-small);line-height:1.5;color:var(--c-muted);margin-
 .spec div{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:var(--s1) 0;font-size:calc(10.5*var(--k));line-height:1.45}
 .spec dt{color:var(--c-night-muted)}
 .qr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4);align-items:end;text-align:right}
-#qrbox{width:56mm;height:56mm;background:var(--c-paper);padding:4mm}
+#qrbox{width:42mm;height:42mm;background:var(--c-paper);padding:3mm}
 #qrbox svg{width:100%;height:100%;display:block}
 #qrbox svg path{fill:var(--c-ink)}
 .qr p{white-space:nowrap;font-size:var(--t-small);line-height:1.5;color:var(--c-night-muted)}
+.qr .cta{display:block;color:var(--c-night-fg);font-size:var(--t-lead);margin-bottom:var(--s2)}
 .qr p b{display:block;color:var(--c-night-fg);font-size:var(--t-body);font-weight:600;margin-bottom:var(--s1)}
 .foot{grid-column:1/-1;font-size:var(--t-small);color:var(--c-night-muted);padding-top:var(--s2)}
 </style>
@@ -214,7 +216,7 @@ figcaption{font-size:var(--t-small);line-height:1.5;color:var(--c-muted);margin-
   </div>
 
   <!-- 키워드에서 나온 실물 요소 -->
-  <div class="pad row tint">
+  <div class="pad row tint grow">
     <h2>Design Elements</h2>
     <p class="story"><b>Open Housing</b> 노란 하우징을 숨기지 않고 U자 홈 사이로 드러내, 꺼져 있을 때도 램프가 사람을 반기게 했습니다. 빛이 나오는 곳을 형태로 보여 주고, 색은 그 부품 하나에만 줬습니다.</p>
     <div class="elems">
@@ -241,7 +243,7 @@ figcaption{font-size:var(--t-small);line-height:1.5;color:var(--c-muted);margin-
       </dl>
     </div>
     <div class="qr">
-      <p><b>Mobile</b><span id="pageUrl"></span><br>디자인프로토타이핑 기말 Track A, 2025220005 김채은</p>
+      <p><b>Mobile</b><span class="cta">QR을 찍어 웹사이트에 접속해 보세요</span><span id="pageUrl"></span><br>디자인프로토타이핑 기말 Track A, 2025220005 김채은</p>
       <div id="qrbox" aria-label="웹사이트 주소 QR"></div>
     </div>
   </div>
