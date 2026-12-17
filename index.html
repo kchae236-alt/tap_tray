@@ -165,6 +165,7 @@ section{scroll-margin-top:76px}
 /* ---------- 키워드 ---------- */
 .feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s6);align-items:center;margin-top:var(--s6)}
 .feat.main{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.feat+.feat{margin-top:calc(var(--s7) + var(--s5))}
 .feat.rev .feat-img{order:2}
 .feat-img{margin:0}
 .feat-img img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--c-panel)}
