@@ -44,7 +44,7 @@ img{display:block;width:100%;height:auto;background:var(--c-panel)}
 /* 판넬 전체를 어두운 톤으로 (사용자 결정): 판넬 안에서만 바탕과 글자 역할 색을 밤 쪽으로 바꿈 */
 .sheet{--c-paper:var(--c-night-bg);--c-panel:var(--c-night-panel);
   --c-ink:var(--c-night-fg);--c-muted:var(--c-night-muted);--c-line:var(--c-night-line);--c-point:var(--c-yellow)}
-.sheet{position:relative;width:594mm;height:841mm;overflow:hidden;background:var(--c-paper);justify-content:space-between;color:var(--c-ink);
+.sheet{position:relative;width:594mm;height:841mm;overflow:hidden;background:var(--c-paper);color:var(--c-ink);
   font-size:var(--t-body);line-height:1.6;display:flex;flex-direction:column}
 @media screen{body{padding:24px 0}.sheet{margin:0 auto;zoom:var(--fit,.3);box-shadow:0 0 0 1px var(--c-line)}}
 @media print{body{background:none}}
@@ -52,7 +52,9 @@ img{display:block;width:100%;height:auto;background:var(--c-panel)}
 .pad{padding:0 30mm}
 /* 모든 줄은 같은 12칸 격자: 왼쪽 3칸 = 섹션 이름과 설명, 오른쪽 9칸 = 내용 */
 .row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:var(--s5);padding-top:calc(20*var(--k));padding-bottom:calc(20*var(--k))}
-.row.tint{background:none}
+.row.tint{background:var(--c-panel)}
+/* 남는 높이는 섹션 안 여백으로 나눔 */
+.sheet > .row,.sheet > .band{flex-grow:1;align-content:center}
 .row.grow{flex:1}
 .row.tint img{background:var(--c-paper)}
 .side p{margin-top:var(--s3);font-size:var(--t-small);line-height:1.65;color:var(--c-muted)}
@@ -114,7 +116,7 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 .elems p{margin-top:var(--s2);font-size:var(--t-small);line-height:1.55}
 
 /* 아래 밤 띠: 사양과 QR, 같은 3칸 + 9칸 */
-.band{background:none;color:var(--c-night-fg);padding:var(--s3) 30mm 12mm;
+.band{background:var(--c-night);color:var(--c-night-fg);padding:var(--s3) 30mm 12mm;
   display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:var(--s5);align-items:end}
 .band-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s5);align-items:end}
 .band-l{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:var(--s3)}
@@ -133,7 +135,7 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 /* 웹사이트에서 램프가 켜질 때 생기는 빛과 같은 그라데이션 */
 .top.tint{background:none}
 /* 첫 화면과 키워드를 한 덩어리로: 흐린 사진이 아래 키워드 쪽으로 옅어짐 */
-.intro{position:relative;isolation:isolate;overflow:hidden;background:var(--c-paper);color:var(--c-night-fg)}
+.intro{position:relative;isolation:isolate;overflow:hidden;background:var(--c-panel);color:var(--c-night-fg)}
 /* 어두운 첫 화면: 밤 글자색 */
 .intro .soft,.intro .kw-index{color:var(--c-night-muted)}
 .intro .kw p{color:color-mix(in srgb,var(--c-night-fg) 85%,var(--c-night))}
@@ -142,9 +144,9 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 .intro::before{content:"";position:absolute;inset:-6mm;z-index:-2;
   background:url(img/m0_bg.jpg) 124mm -103mm/630mm auto no-repeat;filter:blur(1.6mm) brightness(.42) saturate(.85)}
 .intro::after{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--c-paper) 70%,transparent) 78%,var(--c-paper) 98%),
+  background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--c-panel) 70%,transparent) 78%,var(--c-panel) 98%),
     radial-gradient(70% 60% at 50% 0%,color-mix(in srgb,var(--c-glow) 30%,transparent),transparent 70%),
-    linear-gradient(90deg,var(--c-paper) 118mm,color-mix(in srgb,var(--c-paper) 60%,transparent) 160mm,transparent 230mm)}
+    linear-gradient(90deg,var(--c-panel) 118mm,color-mix(in srgb,var(--c-panel) 60%,transparent) 160mm,transparent 230mm)}
 .row.hero-kw{background:none;padding-top:calc(18*var(--k))}
 /* Views와 Detail은 같은 바탕으로 한 덩어리 */
 .row.joined{padding-top:calc(6*var(--k))}
