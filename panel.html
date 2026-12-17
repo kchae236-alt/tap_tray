@@ -64,8 +64,6 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 .logo .win{fill:var(--c-yellow)}
 .top h1{margin-top:var(--s6);font-size:var(--t-hero);font-weight:700;line-height:1;white-space:nowrap}
 .top h1 .pt{color:var(--c-point)}
-/* 어두운 배경 위에서도 읽히게 */
-.top .soft{color:color-mix(in srgb,var(--c-muted) 50%,var(--c-ink))}
 .top .sub{margin-top:var(--s3);font-size:var(--t-sub);font-weight:500;line-height:1.4}
 .kw-line{margin-top:var(--s5);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);font-weight:600;font-size:var(--t-body)}
 .kw-line span{display:inline-flex;align-items:center;gap:var(--s3)}
@@ -129,14 +127,18 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 /* 웹사이트에서 램프가 켜질 때 생기는 빛과 같은 그라데이션 */
 .top.tint{background:none}
 /* 첫 화면과 키워드를 한 덩어리로: 흐린 사진이 아래 키워드 쪽으로 옅어짐 */
-.intro{position:relative;isolation:isolate;overflow:hidden;background:var(--c-panel)}
+.intro{position:relative;isolation:isolate;overflow:hidden;background:var(--c-night);color:var(--c-night-fg)}
+/* 어두운 첫 화면: 밤 글자색 */
+.intro .soft,.intro .kw-index{color:var(--c-night-muted)}
+.intro .kw p{color:color-mix(in srgb,var(--c-night-fg) 85%,var(--c-night))}
+.intro h1 .pt{color:var(--c-yellow)}
 /* 메인 사진 뒤 침실 협탁 사진: 흐리게 깔고, 램프는 협탁 위에 */
 .intro::before{content:"";position:absolute;inset:-6mm;z-index:-2;
-  background:url(img/m0_bg.jpg) 6mm -103mm/630mm auto no-repeat;filter:blur(1.6mm) brightness(.62) saturate(.9)}
+  background:url(img/m0_bg.jpg) 6mm -103mm/630mm auto no-repeat;filter:blur(1.6mm) brightness(.42) saturate(.85)}
 .intro::after{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,transparent 58%,color-mix(in srgb,var(--c-panel) 80%,transparent) 78%,var(--c-panel) 96%),
+  background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--c-night) 70%,transparent) 78%,var(--c-night) 98%),
     radial-gradient(70% 60% at 50% 0%,color-mix(in srgb,var(--c-glow) 30%,transparent),transparent 70%),
-    linear-gradient(90deg,color-mix(in srgb,var(--c-paper) 45%,transparent),transparent 45%)}
+    linear-gradient(90deg,color-mix(in srgb,var(--c-night) 55%,transparent),transparent 50%)}
 .row.hero-kw{background:none;padding-top:calc(18*var(--k))}
 /* Views와 Detail은 같은 바탕으로 한 덩어리 */
 .row.joined{padding-top:calc(6*var(--k))}
