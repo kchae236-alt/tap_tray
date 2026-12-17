@@ -75,7 +75,7 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 .kw-line span{display:inline-flex;align-items:center;gap:var(--s3)}
 .kw-line span+span::before{content:"";flex:none;width:calc(18*var(--k));height:calc(8*var(--k));border:calc(1.3*var(--k)) solid var(--c-yellow);border-radius:calc(5*var(--k));background:radial-gradient(circle at 70% 50%,var(--c-yellow) calc(1.8*var(--k)),transparent calc(2.3*var(--k)))}
 .hero{margin-right:-30mm}
-.hero img{height:180mm;object-fit:contain;object-position:left bottom;background:none;
+.hero img{height:180mm;object-fit:contain;object-position:60% bottom;background:none;
   filter:drop-shadow(0 1.2mm 1.6mm color-mix(in srgb,var(--c-night) 35%,transparent))}
 
 /* 오른쪽 9칸 안의 격자: 3칸짜리와 4칸짜리 두 가지만 씀 */
@@ -140,11 +140,11 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 .intro h1 .pt{color:var(--c-yellow)}
 /* 메인 사진 뒤 침실 협탁 사진: 흐리게 깔고, 램프는 협탁 위에 */
 .intro::before{content:"";position:absolute;inset:-6mm;z-index:-2;
-  background:url(img/m0_bg.jpg) 6mm -103mm/630mm auto no-repeat;filter:blur(1.6mm) brightness(.42) saturate(.85)}
+  background:url(img/m0_bg.jpg) 124mm -103mm/630mm auto no-repeat;filter:blur(1.6mm) brightness(.42) saturate(.85)}
 .intro::after{content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--c-paper) 70%,transparent) 78%,var(--c-paper) 98%),
     radial-gradient(70% 60% at 50% 0%,color-mix(in srgb,var(--c-glow) 30%,transparent),transparent 70%),
-    linear-gradient(90deg,color-mix(in srgb,var(--c-night) 55%,transparent),transparent 50%)}
+    linear-gradient(90deg,var(--c-paper) 118mm,color-mix(in srgb,var(--c-paper) 60%,transparent) 160mm,transparent 230mm)}
 .row.hero-kw{background:none;padding-top:calc(18*var(--k))}
 /* Views와 Detail은 같은 바탕으로 한 덩어리 */
 .row.joined{padding-top:calc(6*var(--k))}
