@@ -225,9 +225,8 @@ footer{padding:var(--s5) 0 var(--s6)}
 .mood{columns:6 140px;column-gap:var(--s3);margin-top:var(--s5)}
 .mb{margin:0 0 var(--s3);break-inside:avoid;position:relative}
 .mb img{display:block;width:100%;height:auto;border-radius:var(--r-img,0);transition:transform .45s var(--ease),box-shadow .45s var(--ease);cursor:zoom-in}
-/* 색 칸: CMF 시안의 색만 세로 띠로 */
-.mb-color{display:flex;aspect-ratio:1;transition:transform .45s var(--ease),box-shadow .45s var(--ease);border-radius:var(--r-img,0);overflow:hidden}
-.mb-color i{flex:1}
+/* 색 칸: CMF 시안에 쓴 색을 한 칸에 하나씩 */
+.mb-color{aspect-ratio:1;transition:transform .45s var(--ease),box-shadow .45s var(--ease);border-radius:var(--r-img,0);overflow:hidden}
 .mb-color:hover{transform:scale(var(--zoom));box-shadow:0 18px 40px color-mix(in srgb,var(--c-ink) 28%,transparent)}
 .mb:hover{z-index:3}
 .mb:hover img{transform:scale(var(--zoom));box-shadow:0 18px 40px color-mix(in srgb,var(--c-ink) 28%,transparent)}
@@ -521,20 +520,26 @@ html.rv .reveal.in{opacity:1;transform:none}
     <h2>Moodboard</h2>
     <div class="mood">
       <figure class="mb"><img src="img/mood/mb01.jpg" alt="어두운 방에서 원판 갓 아래 따뜻한 빛을 내는 가는 기둥 램프" loading="lazy"></figure>
+      <figure class="mb mb-color" role="img" aria-label="색 #C8402F" style="background:#C8402F"></figure>
       <figure class="mb"><img src="img/mood/mb02.jpg" alt="책상 모서리에 끼운 주황색 조명과 펜을 올려 둔 트레이" loading="lazy"></figure>
-      <figure class="mb mb-color" role="img" aria-label="토마토와 크림 색 조합 #C8402F, #F1ECE2, #E3A41C"><i style="background:#C8402F"></i><i style="background:#F1ECE2"></i><i style="background:#E3A41C"></i></figure>
+      <figure class="mb mb-color" role="img" aria-label="색 #F1ECE2" style="background:#F1ECE2"></figure>
       <figure class="mb"><img src="img/mood/mb03.jpg" alt="세로 홈이 있는 휴대폰 거치대 겸 연필꽂이" loading="lazy"></figure>
+      <figure class="mb mb-color" role="img" aria-label="색 #E3A41C" style="background:#E3A41C"></figure>
       <figure class="mb"><img src="img/mood/mb04.jpg" alt="나무 수납장 위의 은색 원통 헤드 램프" loading="lazy"></figure>
+      <figure class="mb mb-color" role="img" aria-label="색 #2B4C9B" style="background:#2B4C9B"></figure>
       <figure class="mb"><img src="img/mood/mb05.jpg" alt="흰 원통과 얇은 트레이가 붙은 하얀 소품" loading="lazy"></figure>
-      <figure class="mb mb-color" role="img" aria-label="코발트와 오렌지 색 조합 #2B4C9B, #F08A3C"><i style="background:#2B4C9B"></i><i style="background:#F08A3C"></i></figure>
+      <figure class="mb mb-color" role="img" aria-label="색 #F08A3C" style="background:#F08A3C"></figure>
       <figure class="mb"><img src="img/mood/mb06.jpg" alt="둥근 받침에서 위로 꺾인 하얀 스탠드" loading="lazy"></figure>
+      <figure class="mb mb-color" role="img" aria-label="색 #2F4A3A" style="background:#2F4A3A"></figure>
       <figure class="mb"><img src="img/mood/mb07.jpg" alt="펼친 책 옆에서 빛을 내는 흰 버섯 모양 램프" loading="lazy"></figure>
+      <figure class="mb mb-color" role="img" aria-label="색 #8FA391" style="background:#8FA391"></figure>
       <figure class="mb"><img src="img/mood/mb08.jpg" alt="위가 넓은 판으로 꺾이고 아래에 수납 칸이 있는 하얀 램프" loading="lazy"></figure>
-      <figure class="mb mb-color" role="img" aria-label="두 톤 그린 색 조합 #2F4A3A, #8FA391, #F2A33A"><i style="background:#2F4A3A"></i><i style="background:#8FA391"></i><i style="background:#F2A33A"></i></figure>
+      <figure class="mb mb-color" role="img" aria-label="색 #F2A33A" style="background:#F2A33A"></figure>
       <figure class="mb"><img src="img/mood/mb09.jpg" alt="어두운 배경 속 얇은 알루미늄 램프 헤드의 빛" loading="lazy"></figure>
+      <figure class="mb mb-color" role="img" aria-label="색 #B5583A" style="background:#B5583A"></figure>
       <figure class="mb"><img src="img/mood/mb10.jpg" alt="검은 철 프레임에 주황 통과 접시를 올린 책상 정리함" loading="lazy"></figure>
+      <figure class="mb mb-color" role="img" aria-label="색 #D9C6A8" style="background:#D9C6A8"></figure>
       <figure class="mb"><img src="img/mood/mb11.jpg" alt="세로 홈이 있는 베이지 정리함에 꽂힌 노트와 연필" loading="lazy"></figure>
-      <figure class="mb mb-color" role="img" aria-label="테라코타와 샌드 색 조합 #B5583A, #D9C6A8, #E3A41C"><i style="background:#B5583A"></i><i style="background:#D9C6A8"></i><i style="background:#E3A41C"></i></figure>
     </div>
   </div>
 </section>
