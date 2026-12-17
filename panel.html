@@ -69,7 +69,8 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 .kw-line span{display:inline-flex;align-items:center;gap:var(--s3)}
 .kw-line span+span::before{content:"";flex:none;width:calc(18*var(--k));height:calc(8*var(--k));border:calc(1.3*var(--k)) solid var(--c-yellow);border-radius:calc(5*var(--k));background:radial-gradient(circle at 70% 50%,var(--c-yellow) calc(1.8*var(--k)),transparent calc(2.3*var(--k)))}
 .hero{margin-right:-30mm}
-.hero img{height:180mm;object-fit:contain;background:none}
+.hero img{height:180mm;object-fit:contain;object-position:left bottom;background:none;
+  filter:drop-shadow(0 1.2mm 1.6mm color-mix(in srgb,var(--c-night) 35%,transparent))}
 
 /* 오른쪽 9칸 안의 격자: 3칸짜리와 4칸짜리 두 가지만 씀 */
 .g3,.g4{display:grid;gap:var(--s4)}
@@ -124,7 +125,13 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 
 /* 첫 화면과 키워드는 같은 바탕으로 한 덩어리 */
 /* 웹사이트에서 램프가 켜질 때 생기는 빛과 같은 그라데이션 */
-.top.tint{background:radial-gradient(70% 60% at 50% 0%,color-mix(in srgb,var(--c-glow) 50%,transparent),transparent 70%),var(--c-panel)}
+.top.tint{position:relative;isolation:isolate;overflow:hidden;background:var(--c-panel)}
+/* 메인 사진 뒤 침실 협탁 사진: 흐리게 깔고, 램프는 협탁 위에 */
+.top.tint::before{content:"";position:absolute;inset:-6mm;z-index:-2;
+  background:url(img/m0_bg.jpg) 6mm -96mm/720mm auto no-repeat;filter:blur(1.6mm)}
+.top.tint::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(70% 60% at 50% 0%,color-mix(in srgb,var(--c-glow) 30%,transparent),transparent 70%),
+    linear-gradient(90deg,color-mix(in srgb,var(--c-paper) 45%,transparent),transparent 45%)}
 .row.hero-kw{background:var(--c-panel);padding-top:calc(18*var(--k))}
 /* Views와 Detail은 같은 바탕으로 한 덩어리 */
 .row.joined{padding-top:calc(6*var(--k))}
