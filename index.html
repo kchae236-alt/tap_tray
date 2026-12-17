@@ -132,6 +132,13 @@ section{scroll-margin-top:76px}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity var(--dur) var(--ease)}
 .shot .off{object-fit:contain;object-position:right center}
 .hero .shot{aspect-ratio:4/3;margin-right:calc(-1*var(--s4))}
+/* 첫 화면: 페이지를 열면 램프가 천천히 켜짐 (사진이 밝아지고 하우징 빛이 퍼짐) */
+.hero .shot img{animation:lamp-on var(--dur-off) var(--ease) 300ms backwards}
+.lit{position:absolute;top:0;right:0;height:100%;aspect-ratio:875/879;pointer-events:none;mix-blend-mode:screen}
+.lit i{position:absolute;border-radius:50%;animation:glow-on var(--dur-off) var(--ease) 300ms backwards}
+.lit .g-house{left:46%;top:6%;width:40%;height:22%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c-glow) 55%,transparent),transparent)}
+@keyframes lamp-on{from{filter:brightness(.72) saturate(.5)}to{filter:none}}
+@keyframes glow-on{from{opacity:0}to{opacity:1}}
 
 /* ---------- 직접 눌러 보기: 트레이 모양 판 위의 터치 동그라미 ---------- */
 .try{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s6);align-items:center}
@@ -140,9 +147,13 @@ section{scroll-margin-top:76px}
 .touch{position:relative;width:44%;aspect-ratio:1;border-radius:var(--r-touch);border:1.5px solid var(--fg);background:color-mix(in srgb,var(--c-yellow) calc(25% + var(--lamp)*60%),transparent);
   cursor:pointer;padding:0;transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease);-webkit-tap-highlight-color:transparent}
 .touch span{position:absolute;inset:0;display:grid;place-items:center;font:600 var(--t-ui)/1.3 var(--font);color:var(--fg);text-align:center}
-.touch::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:2px solid var(--c-glow);opacity:0;transform:scale(1)}
+.touch::before,.touch::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:2px solid var(--c-glow);opacity:0;transform:scale(1);pointer-events:none}
+/* 톡: 물결 한 번, 톡톡: 물결 두 번 (두 번째는 조금 늦게, 더 크게) */
 .touch.ping::after{animation:ping var(--dur-off) var(--ease)}
+.touch.ping2::before{animation:ping2 var(--dur-off) var(--ease)}
+.tray.ping-glow{border-color:var(--c-yellow)}
 @keyframes ping{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.45)}}
+@keyframes ping2{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.8)}}
 .levels{display:flex;gap:var(--s2);margin-top:var(--s4)}
 .levels i{flex:1;height:8px;background:var(--rule);transition:background-color var(--dur-step) var(--ease)}
 .levels i.lit{background:var(--c-yellow)}
@@ -317,6 +328,7 @@ html.rv .reveal.in{opacity:1;transform:none}
     </div>
     <div class="shot">
       <img class="off" src="img/m0_main.png" alt="정면에서 본 탭트레이 램프. 흰 바닥 트레이와 펜꽂이 통, 노란 하우징이 비치는 헤드" width="875" height="879">
+      <div class="lit" aria-hidden="true"><i class="g-house"></i></div>
     </div>
   </div>
 </section>
@@ -495,6 +507,8 @@ html.rv .reveal.in{opacity:1;transform:none}
           <tr><th>나타나기</th><td>스크롤해서 화면에 들어오면 0.9초 동안 28px 위로 올라오며 나타남</td></tr>
           <tr><th>색 바꾸기</th><td>CMF 사진이 0.6초 동안 겹쳐 바뀜</td></tr>
           <tr><th>확대</th><td>무드보드 사진에 커서를 올리면 1.3배 (휴대폰 1.15배)</td></tr>
+          <tr><th>물결</th><td>톡은 터치 자리에서 물결 한 번(1.45배), 톡톡은 두 번(1.8배), 0.8초. 트레이 테두리가 0.4초 노랗게</td></tr>
+          <tr><th>첫 화면 켜짐</th><td>페이지를 열면 0.3초 뒤 0.8초 동안 램프 사진이 밝아지고 하우징 빛이 퍼짐</td></tr>
         </table>
       </div>
       <div style="grid-column:1/-1">
@@ -632,13 +646,21 @@ html.rv .reveal.in{opacity:1;transform:none}
   function localTap() { if (!isOn) { isOn = true; level = LEVELS[0]; render('on'); } else { level = nextLevel(level); render('step'); } }
   function localDouble() { if (isOn) { isOn = false; render('off'); } else { isOn = true; level = LEVELS[0]; render('on'); } }
 
-  function ping() { touch.classList.remove('ping'); void touch.offsetWidth; touch.classList.add('ping'); }
+  // 톡: 물결 한 번, 톡톡: 물결 두 번. 트레이 테두리도 잠깐 노랗게
+  const trayEl = touch.closest('.tray');
+  let glowTimer = null;
+  function ring(cls) { touch.classList.remove(cls); void touch.offsetWidth; touch.classList.add(cls); }
+  function ping(twice) {
+    ring('ping');
+    if (twice) setTimeout(() => ring('ping2'), 140);
+    if (trayEl) { trayEl.classList.add('ping-glow'); clearTimeout(glowTimer); glowTimer = setTimeout(() => trayEl.classList.remove('ping-glow'), 400); }
+  }
 
   // 한 번과 두 번 구분: 아두이노와 같은 0.35초
   let tapTimer = null;
   touch.addEventListener('click', () => {
     ping();
-    if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; send('d') || localDouble(); return; }
+    if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; ring('ping2'); send('d') || localDouble(); return; }
     tapTimer = setTimeout(() => { tapTimer = null; send('t') || localTap(); }, DOUBLE_TAP_MS);
   });
 
@@ -660,7 +682,7 @@ html.rv .reveal.in{opacity:1;transform:none}
       level = nowOn ? lvNum : 0;
       render(kind);
     } else if (line.startsWith('E,')) {
-      ping();
+      ping(line.trim() === 'E,DOUBLE');
     }
   }
   async function connect() {
