@@ -505,7 +505,7 @@ html.rv .reveal.in{opacity:1;transform:none}
           <tr><th>단계 변경</th><td class="num"><code>--dur-step</code> 300ms</td></tr>
           <tr><th>꺼짐</th><td class="num"><code>--dur-off</code> 800ms</td></tr>
           <tr><th>곡선</th><td>ease-in-out, 아두이노 페이드와 같은 식</td></tr>
-          <tr><th>나타나기</th><td>스크롤해서 화면에 들어오면 0.9초 동안 28px 위로 올라오며 나타남</td></tr>
+          <tr><th>나타나기</th><td>스크롤해서 화면에 들어오면 0.9초 동안 28px 위로 올라오며 나타남. User Scenario 사진은 0.45초 간격으로 하나씩</td></tr>
           <tr><th>색 바꾸기</th><td>CMF 사진이 0.6초 동안 겹쳐 바뀜</td></tr>
           <tr><th>확대</th><td>무드보드 사진에 커서를 올리면 1.3배 (휴대폰 1.15배)</td></tr>
           <tr><th>물결</th><td>톡은 터치 자리에서 물결 한 번(1.45배), 톡톡은 두 번(1.8배), 0.8초. 트레이 테두리가 0.4초 노랗게</td></tr>
@@ -750,8 +750,10 @@ html.rv .reveal.in{opacity:1;transform:none}
 
   // ---- 스크롤하면 천천히 나타남
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const items = document.querySelectorAll('main section:not(.hero) .wrap > *, main section:not(.hero) .feat, main section:not(.hero) .use > figure, .mb, .ds > div');
+    const items = document.querySelectorAll('main section:not(.hero) .wrap > *:not(.use), main section:not(.hero) .feat, main section:not(.hero) .use > figure, .mb, .ds > div');
     items.forEach(el => el.classList.add('reveal'));
+    // User Scenario: 장면이 왼쪽부터 하나씩 차례로 나타남
+    document.querySelectorAll('.use > figure').forEach((f, i) => { f.style.transitionDelay = (i * 0.45) + 's'; });
     root.classList.add('rv');
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     items.forEach(el => io.observe(el));
