@@ -169,6 +169,16 @@ section{scroll-margin-top:76px}
 .feat.rev .feat-img{order:2}
 .feat-img{margin:0}
 .feat-img img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--c-panel)}
+/* Design Point: 판넬과 같은 노란 점과 점선 콜아웃 */
+.call{position:relative}
+.call img{object-fit:contain;background:none}
+.call svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.call path{stroke:var(--c-yellow);stroke-width:3;stroke-dasharray:10 8;fill:none}
+.call circle{fill:var(--c-yellow)}
+.tag{position:absolute;transform:translateY(-.7em);margin:0;padding:0 var(--s1);width:30%;word-break:keep-all;font-size:var(--t-small);line-height:1.4;color:var(--fg2);transition:color var(--dur) var(--ease)}
+.tag.l{transform:translate(-100%,-.7em);text-align:right;width:25%}
+.tag span{display:block;color:var(--c-yellow)}
+@media (max-width:560px){.call svg,.call .tag{display:none}}
 .kw-index{font-size:var(--t-small);color:var(--fg2);font-weight:500;transition:color var(--dur) var(--ease)}
 .feat h3{margin-top:var(--s2)}
 .feat.main h3{font-size:var(--t-h2);line-height:1.3}
@@ -247,6 +257,13 @@ footer{padding:var(--s5) 0 var(--s6)}
 /* ---------- 스크롤하면 천천히 나타남 ---------- */
 html.rv .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 html.rv .reveal.in{opacity:1;transform:none}
+/* Keyword: 블록마다 사진 다음에 글이 차례로 나타남 */
+html.rv .feat.reveal .feat-txt{transition:opacity .9s var(--ease) .3s,transform .9s var(--ease) .3s}
+html.rv .feat.reveal:not(.in) .feat-txt{opacity:0;transform:translateY(20px)}
+/* 첫 화면 키워드: 램프가 켜진 뒤 Minimal, Welcoming, Versatile 차례로 */
+.kw-line a{animation:kw-in .6s var(--ease) backwards}
+.kw-line a:nth-child(1){animation-delay:1s}.kw-line a:nth-child(2){animation-delay:1.25s}.kw-line a:nth-child(3){animation-delay:1.5s}
+@keyframes kw-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* ---------- 3D 분해도: 치수로 만든 모델, 막대로 조립과 분해 ---------- */
 .x3d{position:relative;aspect-ratio:4/5}
@@ -377,11 +394,20 @@ html.rv .reveal.in{opacity:1;transform:none}
       </div>
     </div>
     <div class="feat rev" id="story">
-      <figure class="feat-img"><img src="img/m2_day.jpg" alt="꺼진 램프. 흰 헤드 덮개의 U자 홈 사이로 노란 하우징이 보이는 모습" style="object-position:center 15%" loading="lazy" width="1600" height="1200"><figcaption>꺼져도 보이는 하우징</figcaption></figure>
+      <figure class="feat-img"><div class="call">
+        <img src="img/v1_front.png" alt="앞에서 본 켜진 램프와 디자인 요소 표시" loading="lazy" width="1600" height="1200">
+        <svg viewBox="0 0 1600 1200" aria-hidden="true">
+          <path d="M830 245L960 110H1100M975 905L1060 720H1110M480 900L420 960"/>
+          <circle cx="830" cy="245" r="11"/><circle cx="975" cy="905" r="11"/><circle cx="480" cy="900" r="11"/>
+        </svg>
+        <p class="tag r" style="left:68.75%;top:9.2%">노란 빛과 웰컴 메시지 디스플레이<span>#Welcoming</span></p>
+        <p class="tag r" style="left:69.4%;top:60%">버튼 대신 가볍게 터치하여 on/off 조절<span>#Minimal</span></p>
+        <p class="tag l" style="left:26.25%;top:80%">소지품을 함께 수납할 수 있는 트레이와 통<span>#Versatile</span></p>
+      </div></figure>
       <div class="feat-txt">
         <p class="kw-index">Form Story</p>
-        <h3>Open Housing</h3>
-        <p>노란 하우징을 숨기지 않고 드러냈습니다.</p>
+        <h3>Design Point</h3>
+        <p>오픈 하우징과 비대칭적인 형태로 사용자에게 열린 제스처를 전달하고, 터치와 빛의 상호작용을 통해 따뜻한 웰커밍 경험을 제공합니다.</p>
         <dl class="map">
           <dt>꺼졌을 때</dt><dd>꺼져도 노란 색이 남아 반겨 줍니다.</dd>
           <dt>빛</dt><dd>빛이 나오는 곳이 보입니다.</dd>
@@ -509,7 +535,7 @@ html.rv .reveal.in{opacity:1;transform:none}
           <tr><th>색 바꾸기</th><td>CMF 사진이 0.6초 동안 겹쳐 바뀜</td></tr>
           <tr><th>확대</th><td>무드보드 사진에 커서를 올리면 1.3배 (휴대폰 1.15배)</td></tr>
           <tr><th>물결</th><td>톡은 터치 자리에서 물결 한 번(1.45배), 톡톡은 두 번(1.8배), 0.8초. 트레이 테두리가 0.4초 노랗게</td></tr>
-          <tr><th>첫 화면 켜짐</th><td>페이지를 열면 0.3초 뒤 0.8초 동안 램프 사진이 밝아지고 하우징 빛이 퍼짐</td></tr>
+          <tr><th>첫 화면 켜짐</th><td>페이지를 열면 0.3초 뒤 0.8초 동안 램프 사진이 밝아지고 하우징 빛이 퍼짐. 이어서 키워드 3개가 0.25초 간격으로 하나씩</td></tr>
         </table>
       </div>
       <div style="grid-column:1/-1">
