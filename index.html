@@ -193,12 +193,12 @@ section{scroll-margin-top:76px}
 .gallery img,.use img{aspect-ratio:4/3;object-fit:cover;width:100%;background:var(--c-panel)}
 figcaption{font-size:var(--t-small);color:var(--fg2);margin-top:var(--s2);line-height:1.55;transition:color var(--dur) var(--ease)}
 .use{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-top:var(--s5)}
-/* Views: 여러 각도의 렌더 4장, 하나씩 차례로 나타남 */
+/* Views: CMF처럼 큰 사진 하나, 버튼을 누르거나 커서를 올리면 바뀌고 화면에 보이면 3초마다 다음 사진 */
 .views-h{margin-top:calc(var(--s7) + var(--s5))}
-.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);margin-top:var(--s4)}
-.views figure{margin:0}
-.views img{aspect-ratio:4/3;object-fit:cover;width:100%;background:var(--c-panel)}
-@media (max-width:820px){.views{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.views-view{margin-top:var(--s4)}
+.views-view .cmf-stage{aspect-ratio:4/3}
+.views-view .cmf-pick{grid-template-rows:none;align-content:center}
+.views-view .cmf-btn{font-size:var(--t-body);padding:var(--s3) var(--s4)}
 .use figcaption b{color:var(--fg);font-weight:600}
 
 /* 아래 밤 띠: 사양과 QR. 띠 안에서는 역할 색을 밤 값으로 바꿈 */
@@ -418,11 +418,19 @@ html.rv .feat.reveal:not(.in) .feat-txt{opacity:0;transform:translateY(20px)}
     </div>
 
     <h3 class="views-h">Views</h3>
-    <div class="views">
-      <figure><img src="img/m1_night.jpg" alt="밤 방 안에서 옆으로 본 켜진 램프" loading="lazy"><figcaption>옆 모습</figcaption></figure>
-      <figure><img src="img/m2_day.jpg" alt="낮에 꺼진 램프. 흰 헤드 덮개의 U자 홈 사이로 노란 하우징이 보이는 모습" loading="lazy"><figcaption>꺼진 모습</figcaption></figure>
-      <figure><img src="img/m5_back_day.jpg" alt="뒤에서 본 램프와 USB 포트" loading="lazy"><figcaption>뒷 모습, USB 포트</figcaption></figure>
-      <figure><img src="img/m6_low_night.jpg" alt="침대 옆 협탁에서 켜진 램프" loading="lazy"><figcaption>침대 옆 협탁</figcaption></figure>
+    <div class="cmf-view views-view">
+      <div class="cmf-stage" role="tabpanel" aria-live="polite">
+        <img src="img/m1_night.jpg" alt="밤 방 안에서 옆으로 본 켜진 램프" class="on" loading="lazy" width="1600" height="1200">
+        <img src="img/m2_day.jpg" alt="낮에 꺼진 램프. 흰 헤드 덮개의 U자 홈 사이로 노란 하우징이 보이는 모습" loading="lazy" width="1600" height="1200">
+        <img src="img/m5_back_day.jpg" alt="뒤에서 본 램프와 USB 포트" loading="lazy" width="1600" height="1200">
+        <img src="img/m6_low_night.jpg" alt="침대 옆 협탁에서 켜진 램프" loading="lazy" width="1600" height="1200">
+      </div>
+      <div class="cmf-pick" role="tablist" aria-label="여러 각도에서 본 램프">
+        <button class="cmf-btn" role="tab" aria-selected="true" data-i="0">옆 모습</button>
+        <button class="cmf-btn" role="tab" aria-selected="false" data-i="1">꺼진 모습</button>
+        <button class="cmf-btn" role="tab" aria-selected="false" data-i="2">뒷 모습, USB 포트</button>
+        <button class="cmf-btn" role="tab" aria-selected="false" data-i="3">침대 옆 협탁</button>
+      </div>
     </div>
   </div>
 </section>
@@ -541,7 +549,7 @@ html.rv .feat.reveal:not(.in) .feat-txt{opacity:0;transform:translateY(20px)}
           <tr><th>꺼짐</th><td class="num"><code>--dur-off</code> 800ms</td></tr>
           <tr><th>곡선</th><td>ease-in-out, 아두이노 페이드와 같은 식</td></tr>
           <tr><th>나타나기</th><td>스크롤해서 화면에 들어오면 0.9초 동안 28px 위로 올라오며 나타남. User Scenario 사진은 0.45초 간격으로 하나씩</td></tr>
-          <tr><th>색 바꾸기</th><td>CMF 사진이 0.6초 동안 겹쳐 바뀜</td></tr>
+          <tr><th>색 바꾸기</th><td>CMF와 Views 사진이 0.6초 동안 겹쳐 바뀜. Views는 화면에 보이면 3초마다 다음 사진, 커서를 올리면 멈춤</td></tr>
           <tr><th>확대</th><td>무드보드 사진에 커서를 올리면 1.3배 (휴대폰 1.15배)</td></tr>
           <tr><th>물결</th><td>톡은 터치 자리에서 물결 한 번(1.45배), 톡톡은 두 번(1.8배), 0.8초. 트레이 테두리가 0.4초 노랗게</td></tr>
           <tr><th>첫 화면 켜짐</th><td>페이지를 열면 0.3초 뒤 0.8초 동안 램프 사진이 밝아지고 하우징 빛이 퍼짐. 이어서 키워드 3개가 0.25초 간격으로 하나씩</td></tr>
@@ -785,30 +793,43 @@ html.rv .feat.reveal:not(.in) .feat-txt{opacity:0;transform:translateY(20px)}
 
   // ---- 스크롤하면 천천히 나타남
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const items = document.querySelectorAll('main section:not(.hero) .wrap > *:not(.use):not(.views), main section:not(.hero) .feat, main section:not(.hero) .use > figure, .views > figure, .mb, .ds > div');
+    const items = document.querySelectorAll('main section:not(.hero) .wrap > *:not(.use), main section:not(.hero) .feat, main section:not(.hero) .use > figure, .mb, .ds > div');
     items.forEach(el => el.classList.add('reveal'));
-    // User Scenario와 Views: 사진이 왼쪽부터 하나씩 차례로 나타남
-    document.querySelectorAll('.use, .views').forEach(g => [...g.children].forEach((f, i) => { f.style.transitionDelay = (i * (g.classList.contains('views') ? 0.25 : 0.45)) + 's'; }));
+    // User Scenario: 사진이 왼쪽부터 하나씩 차례로 나타남
+    document.querySelectorAll('.use').forEach(g => [...g.children].forEach((f, i) => { f.style.transitionDelay = (i * 0.45) + 's'; }));
     root.classList.add('rv');
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     items.forEach(el => io.observe(el));
   }
 
-  // ---- CMF: 색 버튼을 누르거나 커서를 올리면 큰 사진이 바뀜
-  const cmfImgs = document.querySelectorAll('.cmf-stage img'), cmfBtns = document.querySelectorAll('.cmf-btn');
-  const pickCmf = i => {
-    cmfImgs.forEach((im, k) => im.classList.toggle('on', k === i));
-    cmfBtns.forEach((b, k) => b.setAttribute('aria-selected', k === i ? 'true' : 'false'));
-  };
-  cmfBtns.forEach((b, i) => {
-    b.addEventListener('click', () => pickCmf(i));
-    b.addEventListener('mouseenter', () => pickCmf(i));
-    b.addEventListener('keydown', e => {
-      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault();
-      const n = (i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1) + cmfBtns.length) % cmfBtns.length;
-      pickCmf(n); cmfBtns[n].focus();
+  // ---- CMF와 Views: 버튼을 누르거나 커서를 올리면 큰 사진이 바뀜. Views는 화면에 보이면 3초마다 다음 사진
+  document.querySelectorAll('.cmf-view').forEach(view => {
+    const imgs = view.querySelectorAll('.cmf-stage img'), btns = view.querySelectorAll('.cmf-btn');
+    let cur = 0, timer = null, hold = false;
+    const pick = i => {
+      cur = i;
+      imgs.forEach((im, k) => im.classList.toggle('on', k === i));
+      btns.forEach((b, k) => b.setAttribute('aria-selected', k === i ? 'true' : 'false'));
+    };
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => pick(i));
+      b.addEventListener('mouseenter', () => pick(i));
+      b.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const n = (i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1) + btns.length) % btns.length;
+        pick(n); btns[n].focus();
+      });
     });
+    if (!view.classList.contains('views-view') || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    view.addEventListener('mouseenter', () => { hold = true; });
+    view.addEventListener('mouseleave', () => { hold = false; });
+    view.addEventListener('focusin', () => { hold = true; });
+    view.addEventListener('focusout', () => { hold = false; });
+    new IntersectionObserver(es => es.forEach(e => {
+      clearInterval(timer);
+      if (e.isIntersecting) timer = setInterval(() => { if (!hold) pick((cur + 1) % imgs.length); }, 3000);
+    }), { threshold: 0.4 }).observe(view);
   });
 
   // ---- 무드보드: 가장자리 사진은 안쪽으로 커지게 (화면 밖으로 나가지 않음)
