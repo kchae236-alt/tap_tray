@@ -133,9 +133,10 @@ section{scroll-margin-top:76px}
 .shot .off{object-fit:contain;object-position:right center}
 .hero .shot{aspect-ratio:4/3;margin-right:calc(-1*var(--s4))}
 /* 첫 화면: 페이지를 열면 램프가 천천히 켜짐 (사진이 밝아지고 하우징 빛이 퍼짐) */
-.hero .shot img{animation:lamp-on var(--dur-off) var(--ease) 300ms backwards}
+.hero.play .shot img{animation:lamp-on var(--dur-off) var(--ease) 300ms backwards}
 .lit{position:absolute;top:0;right:0;height:100%;aspect-ratio:875/879;pointer-events:none;mix-blend-mode:screen}
-.lit i{position:absolute;border-radius:50%;animation:glow-on var(--dur-off) var(--ease) 300ms backwards}
+.lit i{position:absolute;border-radius:50%}
+.hero.play .lit i{animation:glow-on var(--dur-off) var(--ease) 300ms backwards}
 .lit .g-house{left:46%;top:6%;width:40%;height:22%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c-glow) 55%,transparent),transparent)}
 @keyframes lamp-on{from{filter:brightness(.72) saturate(.5)}to{filter:none}}
 @keyframes glow-on{from{opacity:0}to{opacity:1}}
@@ -275,7 +276,7 @@ html.rv .reveal.in{opacity:1;transform:none}
 html.rv .feat.reveal .feat-txt{transition:opacity .9s var(--ease) .3s,transform .9s var(--ease) .3s}
 html.rv .feat.reveal:not(.in) .feat-txt{opacity:0;transform:translateY(20px)}
 /* 첫 화면 키워드: 램프가 켜진 뒤 Minimal, Welcoming, Versatile 차례로 */
-.kw-line a{animation:kw-in .6s var(--ease) backwards}
+.hero.play .kw-line a{animation:kw-in .6s var(--ease) backwards}
 .kw-line a:nth-child(1){animation-delay:1s}.kw-line a:nth-child(2){animation-delay:1.25s}.kw-line a:nth-child(3){animation-delay:1.5s}
 @keyframes kw-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
@@ -350,7 +351,7 @@ html.rv .feat.reveal:not(.in) .feat-txt{opacity:0;transform:translateY(20px)}
 
 <main id="top">
 <!-- 첫 화면: 컨셉 -->
-<section class="hero">
+<section class="hero play">
   <div class="wrap hero-grid">
     <div class="hero-text">
       <h1 class="hero-name" lang="en"><span class="pt">TAP</span> TRAY</h1>
@@ -557,7 +558,7 @@ html.rv .feat.reveal:not(.in) .feat-txt{opacity:0;transform:translateY(20px)}
           <tr><th>단계 변경</th><td class="num"><code>--dur-step</code> 300ms</td></tr>
           <tr><th>꺼짐</th><td class="num"><code>--dur-off</code> 800ms</td></tr>
           <tr><th>곡선</th><td>ease-in-out, 아두이노 페이드와 같은 식</td></tr>
-          <tr><th>나타나기</th><td>스크롤해서 화면에 들어오면 0.9초 동안 28px 위로 올라오며 나타남. User Scenario 사진은 0.45초 간격으로 하나씩</td></tr>
+          <tr><th>나타나기</th><td>스크롤해서 화면에 들어올 때마다 0.9초 동안 28px 위로 올라오며 나타남. User Scenario 사진은 0.45초 간격으로 하나씩</td></tr>
           <tr><th>색 바꾸기</th><td>CMF 사진이 0.6초 동안 겹쳐 바뀜</td></tr>
           <tr><th>넘기기</th><td>Views는 가운데 사진 하나, 3초마다 0.9초 동안 옆으로 넘어가고 사진 안쪽은 반대로 조금 움직임. 커서를 올리면 멈춤</td></tr>
           <tr><th>확대</th><td>무드보드 사진에 커서를 올리면 1.3배 (휴대폰 1.15배)</td></tr>
@@ -808,8 +809,20 @@ html.rv .feat.reveal:not(.in) .feat-txt{opacity:0;transform:translateY(20px)}
     // User Scenario: 사진이 왼쪽부터 하나씩 차례로 나타남
     document.querySelectorAll('.use').forEach(g => [...g.children].forEach((f, i) => { f.style.transitionDelay = (i * 0.45) + 's'; }));
     root.classList.add('rv');
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    items.forEach(el => io.observe(el));
+    // 화면에 들어오면 나타나고, 화면 밖으로 완전히 나가면 다시 숨겨서 스크롤할 때마다 다시 나타남
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { rootMargin: '0px 0px -8% 0px' });
+    const out = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) e.target.classList.remove('in'); }), { threshold: 0 });
+    items.forEach(el => { io.observe(el); out.observe(el); });
+  }
+
+  // ---- 첫 화면: 다시 화면에 들어올 때마다 램프가 켜지고 키워드가 차례로 나타남
+  const heroEl = document.querySelector('.hero');
+  if (heroEl && 'IntersectionObserver' in window) {
+    let heroOut = false;
+    new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) { heroOut = true; heroEl.classList.remove('play'); }
+      else if (heroOut) { heroOut = false; void heroEl.offsetWidth; heroEl.classList.add('play'); }
+    }), { threshold: 0 }).observe(heroEl);
   }
 
   // ---- CMF: 색 버튼을 누르거나 커서를 올리면 큰 사진이 바뀜
