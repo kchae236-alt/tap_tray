@@ -69,7 +69,7 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 .kw-line span{display:inline-flex;align-items:center;gap:var(--s3)}
 .kw-line span+span::before{content:"";flex:none;width:calc(18*var(--k));height:calc(8*var(--k));border:calc(1.3*var(--k)) solid var(--c-yellow);border-radius:calc(5*var(--k));background:radial-gradient(circle at 70% 50%,var(--c-yellow) calc(1.8*var(--k)),transparent calc(2.3*var(--k)))}
 .hero{margin-right:-30mm}
-.hero img{height:168mm;object-fit:contain;background:none}
+.hero img{height:180mm;object-fit:contain;background:none}
 
 /* 오른쪽 9칸 안의 격자: 3칸짜리와 4칸짜리 두 가지만 씀 */
 .g3,.g4{display:grid;gap:var(--s4)}
@@ -128,6 +128,29 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 .row.hero-kw{background:var(--c-panel);padding-top:calc(18*var(--k))}
 /* Views와 Detail은 같은 바탕으로 한 덩어리 */
 .row.joined{padding-top:calc(6*var(--k))}
+/* Views와 Detail: 큰 사진 하나(디자인 요소 콜아웃) + 오른쪽 두 줄(Views 3장, Detail 3장) */
+.vd{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,1fr) minmax(0,1fr);column-gap:var(--s3);row-gap:var(--s2)}
+.vd h2{margin-bottom:var(--s1)}
+.vd-h1{grid-column:1;grid-row:1}
+.vd-h3{grid-column:3;grid-row:1}
+.vd .big{grid-column:1;grid-row:2/5}
+.vd .c2{grid-column:2}
+.vd .c3{grid-column:3}
+.vd figure:nth-of-type(2),.vd figure:nth-of-type(5){grid-row:2}
+.vd figure:nth-of-type(3),.vd figure:nth-of-type(6){grid-row:3}
+.vd figure:nth-of-type(4),.vd figure:nth-of-type(7){grid-row:4}
+.vd .big{align-self:start}
+.vd img{aspect-ratio:4/3;object-fit:cover}
+.vd .big figcaption b{color:var(--c-ink);font-weight:600;margin-right:var(--s1)}
+.call{position:relative}
+.call svg{position:absolute;inset:0;width:100%;height:100%}
+.call path{stroke:var(--c-ink);stroke-width:3;fill:none}
+.call circle{fill:var(--c-paper);stroke:var(--c-ink);stroke-width:4}
+.tag{position:absolute;transform:translateY(-50%);background:var(--c-paper);padding:var(--s1) var(--s2);
+  font-size:var(--t-cap);line-height:1.45;white-space:nowrap}
+.tag.l{transform:translate(-100%,-50%);text-align:right}
+.tag b{display:block;font-size:var(--t-small);font-weight:600}
+.tag span{display:block;color:var(--c-muted)}
 /* 좌우 반전 줄: 내용 9칸이 왼쪽, 이름 3칸이 오른쪽 */
 .row.flip{grid-template-columns:minmax(0,9fr) minmax(0,3fr)}
 .row.flip .side{order:2}
@@ -168,24 +191,31 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
     </div>
   </div>
 
-  <!-- 여러 방향 -->
+  <!-- 여러 방향과 디테일, 큰 사진 위 콜아웃 = 디자인 요소 -->
   <div class="pad row wide">
-    <div class="side"><h2>Views</h2></div>
-    <div class="views">
-      <figure><img src="img/m1_night.jpg" alt="밤 방 안에서 켜진 램프"><figcaption>켜진 모습</figcaption></figure>
-      <figure><img src="img/m2_day.jpg" alt="꺼진 램프 앞모습"><figcaption>꺼진 모습</figcaption></figure>
-      <figure><img src="img/m5_back_day.jpg" alt="뒤에서 본 램프와 USB 포트"><figcaption>뒤쪽, USB 포트</figcaption></figure>
-      <figure><img src="img/m6_low_night.jpg" alt="침대 옆 협탁에서 켜진 램프"><figcaption>침대 옆 협탁</figcaption></figure>
-    </div>
-  </div>
-
-  <!-- 디테일 -->
-  <div class="pad row flip joined">
-    <div class="side"><h2>Detail</h2></div>
-    <div class="detail">
-      <figure><img src="img/d1_notch.jpg" alt="헤드 U자 홈"><figcaption>U자 홈과 하우징</figcaption></figure>
-      <figure><img src="img/d2_touch.jpg" alt="트레이와 터치 자리"><figcaption>1mm 터치 자리</figcaption></figure>
-      <figure><img src="img/d3_cup.jpg" alt="펜꽂이 통과 조명대"><figcaption>통 뒤 조명대</figcaption></figure>
+    <div class="vd">
+      <h2 class="vd-h1">Views</h2>
+      <h2 class="vd-h3">Detail</h2>
+      <figure class="big">
+        <div class="call">
+          <img src="img/m2_day.jpg" alt="꺼진 램프 앞모습과 디자인 요소 표시">
+          <svg viewBox="0 0 1600 1200" aria-hidden="true">
+            <path d="M860 240L1180 150M480 175L330 95M945 875L1220 640M1150 1010L1220 1080"/>
+            <circle cx="860" cy="240" r="14"/><circle cx="480" cy="175" r="14"/><circle cx="945" cy="875" r="14"/><circle cx="1150" cy="1010" r="14"/>
+          </svg>
+          <p class="tag r" style="left:73.75%;top:12.5%"><b>분위기 Mood</b>노란 빛과 인사<span>Keyword 2, Welcoming</span></p>
+          <p class="tag l" style="left:20.6%;top:7.9%"><b>CMF</b>흰 PLA, 노랑 PLA<span>Keyword 1, Minimal</span></p>
+          <p class="tag r" style="left:76.25%;top:53.3%"><b>디테일 Detail</b>1mm 터치 자리<span>Keyword 1, Minimal</span></p>
+          <p class="tag r" style="left:76.25%;top:90%"><b>형태 Shape</b>트레이가 된 바닥<span>Keyword 3, Versatile</span></p>
+        </div>
+        <figcaption><b>Open Housing</b> 노란 하우징을 드러내, 꺼져 있어도 램프가 반겨 줍니다.</figcaption>
+      </figure>
+      <figure class="c2"><img src="img/m1_night.jpg" alt="밤 방 안에서 켜진 램프"><figcaption>켜진 모습</figcaption></figure>
+      <figure class="c2"><img src="img/m5_back_day.jpg" alt="뒤에서 본 램프와 USB 포트"><figcaption>뒤쪽, USB 포트</figcaption></figure>
+      <figure class="c2"><img src="img/m6_low_night.jpg" alt="침대 옆 협탁에서 켜진 램프"><figcaption>침대 옆 협탁</figcaption></figure>
+      <figure class="c3"><img src="img/d1_notch.jpg" alt="헤드 U자 홈"><figcaption>U자 홈과 하우징</figcaption></figure>
+      <figure class="c3"><img src="img/d2_touch.jpg" alt="트레이와 터치 자리"><figcaption>1mm 터치 자리</figcaption></figure>
+      <figure class="c3"><img src="img/d3_cup.jpg" alt="펜꽂이 통과 조명대"><figcaption>통 뒤 조명대</figcaption></figure>
     </div>
   </div>
 
@@ -214,20 +244,6 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
       <figure><img src="img/c6_cobalt_orange.jpg" alt="코발트 몸체와 오렌지 하우징 조합"><figcaption><span class="chip"><i style="background:#2B4C9B"></i><i style="background:#F08A3C"></i></span>코발트와 오렌지</figcaption></figure>
       <figure><img src="img/c7_two_green.jpg" alt="진한 초록 바닥과 옅은 초록 헤드 조합"><figcaption><span class="chip"><i style="background:#2F4A3A"></i><i style="background:#8FA391"></i><i style="background:#F2A33A"></i></span>두 톤 그린</figcaption></figure>
       <figure><img src="img/c8_terracotta_sand.jpg" alt="테라코타 바닥과 샌드 헤드 조합"><figcaption><span class="chip"><i style="background:#B5583A"></i><i style="background:#D9C6A8"></i><i style="background:#E3A41C"></i></span>테라코타와 샌드</figcaption></figure>
-    </div>
-  </div>
-
-  <!-- 키워드에서 나온 실물 요소 -->
-  <div class="pad row tint grow">
-    <div class="side">
-      <h2>Design Elements</h2>
-      <p class="story"><b>Open Housing</b>노란 하우징을 드러내, 꺼져 있어도 램프가 반겨 줍니다.</p>
-    </div>
-    <div class="g4 elems">
-      <div><b>분위기 Mood</b><span class="small">Keyword 2, Welcoming</span><p>노란 빛과 인사</p></div>
-      <div><b>형태 Shape</b><span class="small">Keyword 3, Versatile</span><p>트레이가 된 바닥</p></div>
-      <div><b>디테일 Detail</b><span class="small">Keyword 1, Minimal</span><p>1mm 터치 자리</p></div>
-      <div><b>CMF</b><span class="small">Keyword 1, Minimal</span><p>흰 PLA, 노랑 PLA</p></div>
     </div>
   </div>
 
