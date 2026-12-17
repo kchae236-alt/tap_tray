@@ -35,9 +35,8 @@ controls.enablePan = false;
 controls.enableDamping = true;
 controls.minPolarAngle = .35;
 controls.maxPolarAngle = 1.55;
-// 저절로 돌지 않고, 앞에서 좌우로 60도까지만 돌림 (옆 끝에서 보면 헤드 단면만 보여 모양을 알아보기 어려움)
-controls.minAzimuthAngle = -1.05;
-controls.maxAzimuthAngle = 1.05;
+controls.autoRotate = !reduce;
+controls.autoRotateSpeed = .7;
 renderer.domElement.style.touchAction = 'pan-y'; // 휴대폰에서 세로 스크롤은 그대로
 
 // ---------- 모양: '접이식 램프 모델' 3D(바닥 B, 원통)의 형태를 그대로 옮김. 단위 cm
@@ -141,12 +140,17 @@ part('마개', [M(alongX(hSection(), IX0 - .35, IX0 - .05, 0), yellow())], [-5, 
   cp.push([B_R, B_TOP - .15], [B_R - .05, B_TOP], [B_R - B_WALL + .05, B_TOP], [B_R - B_WALL, B_TOP - .15], [B_R - B_WALL, PB_TOP + .3], [0, PB_TOP + .3]);
   const cyl = M(new THREE.LatheGeometry(cp.map(([x, y]) => new THREE.Vector2(x, y)), 96), m); cyl.position.x = B_CX;
   const postG = new THREE.CylinderGeometry(.9, .9, POST_TOP + .5, 48); postG.translate(POST_X, PB_TOP + 1.2 + (POST_TOP - .5) / 2, 0);
-  const seat = M(new THREE.CylinderGeometry(1, 1, .6, 40), m); seat.position.set(POST_X, PB_TOP + .6, 0);
-  part('뚜껑과 통, 조명대', [M(slabY(plate, SPLIT, PB_TOP, .08), m), M(slabY(floor, SPLIT, PB_FLOOR, 0), m),
-    M(slabY(pad, PB_FLOOR - .6, PB_FLOOR - .5, 0), m), cyl, M(postG, m), seat], [0, 0, 0]);
+  part('뚜껑과 통, 조명대', [M(slabY(plate, SPLIT, PB_TOP, 0), m), M(slabY(floor, SPLIT, PB_FLOOR, 0), m),
+    M(slabY(pad, PB_FLOOR - .6, PB_FLOOR - .5, 0), m), cyl, M(postG, m)], [0, 0, 0]);
 }
 // 5 바닥 몸통: 전자부품이 들어가는 판 몸통
-part('바닥 몸통', [M(slabY(rrShape(BASE_L, BASE_W, 2.6), YB, SPLIT, .1), white())], [0, -5, 0]);
+{
+  const usb = new THREE.Mesh(new THREE.BoxGeometry(.6, .75, 1.25), new THREE.MeshStandardMaterial({ color: col('--c-night'), roughness: .6 }));
+  usb.position.set(-BASE_L / 2 + .25, 1.25, 0);
+  const pins = new THREE.Mesh(new THREE.BoxGeometry(.62, .22, .8), new THREE.MeshStandardMaterial({ color: 0xb9b6ae, roughness: .35, metalness: .7 }));
+  pins.position.set(-BASE_L / 2 + .25, 1.25, 0);
+  part('바닥 몸통', [M(slabY(rrShape(BASE_L, BASE_W, 2.6), YB, SPLIT, 0), white()), usb, pins], [0, -5, 0]);
+}
 
 // ---------- 조립 ↔ 분해
 let t = 0, target = 0;
@@ -166,7 +170,7 @@ function size() {
 }
 new ResizeObserver(size).observe(box);
 size();
-camera.position.set(14, 20, 74);   // 메인 렌더처럼 거의 정면, 살짝 오른쪽 위
+camera.position.set(20, 28, 104);  // 메인 렌더처럼 거의 정면, 살짝 오른쪽 위
 place();
 
 // ---------- 커서를 올리면 부품 이름
@@ -181,6 +185,7 @@ function highlight(p) {
     o.material.emissiveIntensity = q === p ? (base ? .55 : .22) : base;
   } }));
   list.forEach(li => li.classList.toggle('on', !!p && li.dataset.part === p.userData.name));
+  controls.autoRotate = !reduce && !p;   // 부품을 볼 때는 잠깐 멈춤
 }
 renderer.domElement.addEventListener('pointermove', e => {
   const r = renderer.domElement.getBoundingClientRect();
