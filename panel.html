@@ -167,9 +167,9 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
 .call svg{position:absolute;inset:0;width:100%;height:100%}
 .call path{stroke:var(--c-yellow);stroke-width:3;stroke-dasharray:10 8;fill:none}
 .call circle{fill:var(--c-yellow)}
-.tag{position:absolute;transform:translateY(-50%);margin:0;padding:0 var(--s1);width:34mm;font-size:calc(8.5*var(--k));line-height:1.5}
+.tag{position:absolute;transform:translateY(-50%);margin:0;padding:0 var(--s1);white-space:nowrap;font-size:calc(7.5*var(--k));line-height:1.4}
 .tag.l{transform:translate(-100%,-50%);text-align:right}
-.tag span{display:block;margin-top:2px;font-size:calc(8*var(--k));color:var(--c-yellow)}
+.tag span{margin-left:.5em;color:var(--c-yellow)}
 /* 좌우 반전 줄: 내용 9칸이 왼쪽, 이름 3칸이 오른쪽 */
 .row.flip{grid-template-columns:minmax(0,9fr) minmax(0,3fr)}
 .row.flip .side{order:2}
@@ -222,12 +222,12 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
         <div class="call">
           <img src="img/v1_front.png" alt="앞에서 본 켜진 램프와 디자인 요소 표시">
           <svg viewBox="0 0 1600 1200" aria-hidden="true">
-            <path d="M830 245L1000 110H1200M975 905L1080 800H1200M480 900L400 960"/>
+            <path d="M830 245L960 110H1100M975 905L1060 720H1110M480 900L420 960"/>
             <circle cx="830" cy="245" r="11"/><circle cx="975" cy="905" r="11"/><circle cx="480" cy="900" r="11"/>
           </svg>
-          <p class="tag r" style="left:76%;top:9.2%">켜지면 노란 빛과 인사가 반겨 준다.<span>#Welcoming</span></p>
-          <p class="tag r" style="left:76%;top:66.7%">1mm 터치 자리를 손끝으로 톡 누른다.<span>#Minimal</span></p>
-          <p class="tag l" style="left:24%;top:80%">바닥은 소지품을 두는 트레이가 된다.<span>#Versatile</span></p>
+          <p class="tag r" style="left:68.75%;top:9.2%">켜지면 노란 빛과 인사가 반겨 준다.<span>#Welcoming</span></p>
+          <p class="tag r" style="left:69.4%;top:60%">1mm 터치를 손끝으로 톡 누른다.<span>#Minimal</span></p>
+          <p class="tag l" style="left:26.25%;top:80%">바닥은 소지품 트레이가 된다.<span>#Versatile</span></p>
         </div>
         <figcaption><b>Open Housing</b> 노란 하우징을 드러내, 꺼져 있어도 램프가 반겨 줍니다.</figcaption>
       </figure>
@@ -261,10 +261,10 @@ figcaption{font-size:var(--t-cap);line-height:1.5;color:var(--c-muted);margin-to
   <div class="pad row cmf-row">
     <div class="side"><h2>CMF</h2></div>
     <div class="g4 cmf">
-      <figure><img src="img/c5_tomato_cream.jpg" alt="빨강 바닥과 크림 헤드, 노란 하우징 조합"><figcaption><span class="chip"><i style="background:#C8402F"></i><i style="background:#F1ECE2"></i><i style="background:#E3A41C"></i></span>토마토와 크림</figcaption></figure>
-      <figure><img src="img/c6_cobalt_orange.jpg" alt="코발트 몸체와 오렌지 하우징 조합"><figcaption><span class="chip"><i style="background:#2B4C9B"></i><i style="background:#F08A3C"></i></span>코발트와 오렌지</figcaption></figure>
-      <figure><img src="img/c7_two_green.jpg" alt="진한 초록 바닥과 옅은 초록 헤드 조합"><figcaption><span class="chip"><i style="background:#2F4A3A"></i><i style="background:#8FA391"></i><i style="background:#F2A33A"></i></span>두 톤 그린</figcaption></figure>
-      <figure><img src="img/c8_terracotta_sand.jpg" alt="테라코타 바닥과 샌드 헤드 조합"><figcaption><span class="chip"><i style="background:#B5583A"></i><i style="background:#D9C6A8"></i><i style="background:#E3A41C"></i></span>테라코타와 샌드</figcaption></figure>
+      <figure><img src="img/c5_tomato_cream.jpg" alt="빨강 바닥과 크림 헤드, 노란 하우징 조합"><figcaption><span class="chip"><i style="background:#C8402F"></i><i style="background:#F1ECE2"></i><i style="background:#E3A41C"></i></span>Tomato &amp; Cream</figcaption></figure>
+      <figure><img src="img/c6_cobalt_orange.jpg" alt="코발트 몸체와 오렌지 하우징 조합"><figcaption><span class="chip"><i style="background:#2B4C9B"></i><i style="background:#F08A3C"></i></span>Cobalt &amp; Orange</figcaption></figure>
+      <figure><img src="img/c7_two_green.jpg" alt="진한 초록 바닥과 옅은 초록 헤드 조합"><figcaption><span class="chip"><i style="background:#2F4A3A"></i><i style="background:#8FA391"></i><i style="background:#F2A33A"></i></span>Two-tone Green</figcaption></figure>
+      <figure><img src="img/c8_terracotta_sand.jpg" alt="테라코타 바닥과 샌드 헤드 조합"><figcaption><span class="chip"><i style="background:#B5583A"></i><i style="background:#D9C6A8"></i><i style="background:#E3A41C"></i></span>Terracotta &amp; Sand</figcaption></figure>
     </div>
   </div>
 
