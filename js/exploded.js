@@ -35,8 +35,9 @@ controls.enablePan = false;
 controls.enableDamping = true;
 controls.minPolarAngle = .35;
 controls.maxPolarAngle = 1.55;
-controls.autoRotate = !reduce;
-controls.autoRotateSpeed = .8;
+// 저절로 돌지 않고, 앞에서 좌우로 60도까지만 돌림 (옆 끝에서 보면 헤드 단면만 보여 모양을 알아보기 어려움)
+controls.minAzimuthAngle = -1.05;
+controls.maxAzimuthAngle = 1.05;
 renderer.domElement.style.touchAction = 'pan-y'; // 휴대폰에서 세로 스크롤은 그대로
 
 // ---------- 모양: '접이식 램프 모델' 3D(바닥 B, 원통)의 형태를 그대로 옮김. 단위 cm
@@ -165,7 +166,7 @@ function size() {
 }
 new ResizeObserver(size).observe(box);
 size();
-camera.position.set(34, 38, 93);
+camera.position.set(14, 20, 74);   // 메인 렌더처럼 거의 정면, 살짝 오른쪽 위
 place();
 
 // ---------- 커서를 올리면 부품 이름
@@ -180,7 +181,6 @@ function highlight(p) {
     o.material.emissiveIntensity = q === p ? (base ? .55 : .22) : base;
   } }));
   list.forEach(li => li.classList.toggle('on', !!p && li.dataset.part === p.userData.name));
-  controls.autoRotate = !reduce && !p;
 }
 renderer.domElement.addEventListener('pointermove', e => {
   const r = renderer.domElement.getBoundingClientRect();
